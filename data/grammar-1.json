@@ -1,0 +1,3005 @@
+{
+  "review": "needs human review",
+  "topics": [
+    {
+      "id": "present-simple-vs-continuous",
+      "title": "Present simple vs present continuous",
+      "rule": "Use the present simple for habits, routines and facts, and the present continuous for actions happening now or around now. Stative verbs (know, believe, belong) are not normally used in the continuous.",
+      "examples": [
+        "Unemployment falls slightly every autumn.",
+        "She is writing her dissertation this term.",
+        "I believe this policy will succeed."
+      ],
+      "questions": [
+        {
+          "q": "Water ___ at 100 degrees Celsius.",
+          "options": [
+            "boils",
+            "is boiling",
+            "boil",
+            "boiled"
+          ],
+          "answer": 0,
+          "explain": "A scientific fact takes the present simple."
+        },
+        {
+          "q": "Be quiet — the students ___ an exam.",
+          "options": [
+            "sit",
+            "sits",
+            "are sitting",
+            "sat"
+          ],
+          "answer": 2,
+          "explain": "An action happening now takes the present continuous."
+        },
+        {
+          "q": "Most commuters ___ to work by train in this city.",
+          "options": [
+            "are travelling",
+            "travels",
+            "travel",
+            "is travelling"
+          ],
+          "answer": 2,
+          "explain": "A regular habit takes the present simple; the plural subject needs 'travel'."
+        },
+        {
+          "q": "This month the committee ___ new safety rules.",
+          "options": [
+            "discusses",
+            "is discussing",
+            "discuss",
+            "discussed"
+          ],
+          "answer": 1,
+          "explain": "'This month' signals a temporary, ongoing action."
+        },
+        {
+          "q": "I ___ what you mean about the deadline.",
+          "options": [
+            "am seeing",
+            "see",
+            "sees",
+            "am been seeing"
+          ],
+          "answer": 1,
+          "explain": "'See' in the sense of understand is a stative verb, so it stays simple."
+        },
+        {
+          "q": "She rarely ___ coffee after midday.",
+          "options": [
+            "is drinking",
+            "drinks",
+            "drink",
+            "drinking"
+          ],
+          "answer": 1,
+          "explain": "Adverbs of frequency like 'rarely' fit the present simple habit."
+        },
+        {
+          "q": "Look! The demonstrators ___ towards the parliament.",
+          "options": [
+            "march",
+            "marches",
+            "are marching",
+            "marched"
+          ],
+          "answer": 2,
+          "explain": "'Look!' draws attention to something happening now."
+        },
+        {
+          "q": "The museum ___ at five o'clock every day.",
+          "options": [
+            "is closing",
+            "close",
+            "closes",
+            "closed"
+          ],
+          "answer": 2,
+          "explain": "A fixed daily schedule in the present simple takes 'closes'."
+        }
+      ]
+    },
+    {
+      "id": "present-perfect-vs-past-simple",
+      "title": "Present perfect vs past simple",
+      "rule": "Use the present perfect for past actions with a present result or unfinished time periods, and the past simple for finished actions with finished time expressions such as yesterday or in 2010.",
+      "examples": [
+        "The number of visitors has risen sharply since 2019.",
+        "I visited Istanbul in 2018.",
+        "Have you finished the report yet?"
+      ],
+      "questions": [
+        {
+          "q": "Sales ___ dramatically since the new manager arrived.",
+          "options": [
+            "increased",
+            "have increased",
+            "increase",
+            "were increasing"
+          ],
+          "answer": 1,
+          "explain": "'Since' links a past change to the present, so the present perfect fits."
+        },
+        {
+          "q": "The factory ___ its doors in 1997.",
+          "options": [
+            "has closed",
+            "closes",
+            "closed",
+            "has been closing"
+          ],
+          "answer": 2,
+          "explain": "'In 1997' is finished time, so the past simple is correct."
+        },
+        {
+          "q": "___ you ever ___ abroad for work?",
+          "options": [
+            "Did / work",
+            "Have / worked",
+            "Do / work",
+            "Are / working"
+          ],
+          "answer": 1,
+          "explain": "'Ever' asks about life experience up to now, which takes the present perfect."
+        },
+        {
+          "q": "She ___ her keys yesterday evening.",
+          "options": [
+            "has lost",
+            "loses",
+            "lost",
+            "has been losing"
+          ],
+          "answer": 2,
+          "explain": "'Yesterday evening' is finished time, so the past simple fits."
+        },
+        {
+          "q": "House prices ___ so far this year.",
+          "options": [
+            "rose",
+            "have risen",
+            "rise",
+            "were rising"
+          ],
+          "answer": 1,
+          "explain": "'So far this year' is an unfinished period, so the present perfect fits."
+        },
+        {
+          "q": "We ___ that film three times already.",
+          "options": [
+            "saw",
+            "have seen",
+            "see",
+            "were seeing"
+          ],
+          "answer": 1,
+          "explain": "'Already' with an unfinished connection to now takes the present perfect."
+        },
+        {
+          "q": "He ___ to Canada in 2015 and ___ there ever since.",
+          "options": [
+            "moved / has lived",
+            "has moved / lived",
+            "moved / lives",
+            "has moved / has lived"
+          ],
+          "answer": 0,
+          "explain": "The move is a finished event; the living continues up to now."
+        },
+        {
+          "q": "___ the results last week?",
+          "options": [
+            "Have they announced",
+            "Do they announce",
+            "Did they announce",
+            "Are they announcing"
+          ],
+          "answer": 2,
+          "explain": "'Last week' is finished time, so the past simple is required."
+        }
+      ]
+    },
+    {
+      "id": "past-simple-vs-continuous",
+      "title": "Past simple vs past continuous",
+      "rule": "Use the past continuous for a longer background action and the past simple for a shorter action that interrupts it, or for two simultaneous background activities.",
+      "examples": [
+        "I was revising when the power cut happened.",
+        "While the engineers were testing the bridge, traffic flowed normally.",
+        "The phone rang three times while we were eating."
+      ],
+      "questions": [
+        {
+          "q": "I ___ dinner when the doorbell rang.",
+          "options": [
+            "cooked",
+            "was cooking",
+            "cook",
+            "have cooked"
+          ],
+          "answer": 1,
+          "explain": "The longer background action takes the past continuous."
+        },
+        {
+          "q": "While she ___ the report, her manager called twice.",
+          "options": [
+            "wrote",
+            "was writing",
+            "writes",
+            "has written"
+          ],
+          "answer": 1,
+          "explain": "The background activity uses the past continuous."
+        },
+        {
+          "q": "The lights ___ out while we ___ the presentation.",
+          "options": [
+            "went / watched",
+            "went / were watching",
+            "were going / watched",
+            "go / are watching"
+          ],
+          "answer": 1,
+          "explain": "The short event is past simple; the background action is past continuous."
+        },
+        {
+          "q": "They ___ the bridge when the storm started.",
+          "options": [
+            "crossed",
+            "were crossing",
+            "cross",
+            "have crossed"
+          ],
+          "answer": 1,
+          "explain": "An interrupted action takes the past continuous."
+        },
+        {
+          "q": "He ___ the door, sat down and opened his laptop.",
+          "options": [
+            "was opening",
+            "opens",
+            "opened",
+            "has opened"
+          ],
+          "answer": 2,
+          "explain": "A sequence of completed actions takes the past simple."
+        },
+        {
+          "q": "What ___ at eight o'clock last night?",
+          "options": [
+            "did you do",
+            "were you doing",
+            "have you done",
+            "do you do"
+          ],
+          "answer": 1,
+          "explain": "A question about an action in progress at a past moment takes the past continuous."
+        },
+        {
+          "q": "The workers ___ when the inspector arrived.",
+          "options": [
+            "argued",
+            "were arguing",
+            "argue",
+            "have argued"
+          ],
+          "answer": 1,
+          "explain": "The ongoing background situation takes the past continuous."
+        },
+        {
+          "q": "She ___ the window because the noise was terrible.",
+          "options": [
+            "was closing",
+            "closes",
+            "closed",
+            "close"
+          ],
+          "answer": 2,
+          "explain": "A single completed action in the narrative takes the past simple."
+        }
+      ]
+    },
+    {
+      "id": "present-perfect-continuous",
+      "title": "Present perfect continuous",
+      "rule": "Use the present perfect continuous for actions that started in the past and are still continuing or have just stopped, often with for and since, especially when the duration matters.",
+      "examples": [
+        "Researchers have been studying this glacier for twenty years.",
+        "I have been waiting for the bus since quarter past eight.",
+        "She has been working from home all week."
+      ],
+      "questions": [
+        {
+          "q": "They ___ this problem since Monday.",
+          "options": [
+            "investigate",
+            "are investigating",
+            "have been investigating",
+            "investigated"
+          ],
+          "answer": 2,
+          "explain": "'Since Monday' with a continuing action takes the present perfect continuous."
+        },
+        {
+          "q": "How long ___ for the interview?",
+          "options": [
+            "have you been preparing",
+            "do you prepare",
+            "you are preparing",
+            "did you prepare"
+          ],
+          "answer": 0,
+          "explain": "'How long' about an ongoing activity takes the present perfect continuous."
+        },
+        {
+          "q": "She is exhausted because she ___ all night.",
+          "options": [
+            "travels",
+            "has been travelling",
+            "travelled",
+            "is travelling"
+          ],
+          "answer": 1,
+          "explain": "A recently stopped action explaining the present state fits this tense."
+        },
+        {
+          "q": "The team ___ noticeable progress over the last few months.",
+          "options": [
+            "has been making",
+            "makes",
+            "made",
+            "is making"
+          ],
+          "answer": 0,
+          "explain": "'Over the last few months' describes continuing duration, so the perfect continuous fits."
+        },
+        {
+          "q": "I ___ this book for two weeks and I still have fifty pages left.",
+          "options": [
+            "read",
+            "am reading",
+            "have been reading",
+            "had read"
+          ],
+          "answer": 2,
+          "explain": "The action started in the past and continues, with duration emphasised."
+        },
+        {
+          "q": "Prices ___ steadily since January.",
+          "options": [
+            "climb",
+            "have been climbing",
+            "climbed",
+            "are climbing"
+          ],
+          "answer": 1,
+          "explain": "'Since January' with a continuing trend takes the present perfect continuous."
+        },
+        {
+          "q": "He ___ five reports this week and it is only Wednesday.",
+          "options": [
+            "has been finishing",
+            "finishes",
+            "has finished",
+            "is finishing"
+          ],
+          "answer": 2,
+          "explain": "A completed quantity up to now takes the present perfect simple."
+        },
+        {
+          "q": "Why are your hands dirty? — I ___ the garden.",
+          "options": [
+            "plant",
+            "planted",
+            "have been planting",
+            "am planting"
+          ],
+          "answer": 2,
+          "explain": "The recent activity explains the present evidence."
+        }
+      ]
+    },
+    {
+      "id": "past-perfect",
+      "title": "Past perfect",
+      "rule": "Use the past perfect for an action that happened before another past action, making the order of events clear.",
+      "examples": [
+        "By the time the train arrived, the platform had cleared.",
+        "She had finished the essay before the deadline passed.",
+        "They realised they had left the samples in the taxi."
+      ],
+      "questions": [
+        {
+          "q": "When we reached the stadium, the match ___ already ___.",
+          "options": [
+            "has / started",
+            "had / started",
+            "was / starting",
+            "did / start"
+          ],
+          "answer": 1,
+          "explain": "The starting happened before our reaching, so the past perfect fits."
+        },
+        {
+          "q": "She ___ the email before her laptop crashed.",
+          "options": [
+            "sent",
+            "has sent",
+            "had sent",
+            "was sending"
+          ],
+          "answer": 2,
+          "explain": "The sending happened earlier than the crash."
+        },
+        {
+          "q": "By 2010, the company ___ all of its factories in the region.",
+          "options": [
+            "closed",
+            "had closed",
+            "has closed",
+            "was closing"
+          ],
+          "answer": 1,
+          "explain": "'By 2010' points to completion before that past moment."
+        },
+        {
+          "q": "After the guests ___, we cleared the table.",
+          "options": [
+            "left",
+            "had left",
+            "have left",
+            "leave"
+          ],
+          "answer": 1,
+          "explain": "The leaving happened before the clearing, so the past perfect marks the earlier event."
+        },
+        {
+          "q": "I didn't recognise her because she ___ her hair.",
+          "options": [
+            "changed",
+            "had changed",
+            "has changed",
+            "changes"
+          ],
+          "answer": 1,
+          "explain": "The change happened before the moment of not recognising."
+        },
+        {
+          "q": "The train ___ when we got to the station, so we took a taxi.",
+          "options": [
+            "left",
+            "had left",
+            "has left",
+            "leaves"
+          ],
+          "answer": 1,
+          "explain": "The departure happened before the arrival."
+        },
+        {
+          "q": "He told me he ___ the contract the day before.",
+          "options": [
+            "has signed",
+            "had signed",
+            "signs",
+            "signed"
+          ],
+          "answer": 1,
+          "explain": "In reported past narratives, the earlier action takes the past perfect."
+        },
+        {
+          "q": "It was the first time she ___ abroad.",
+          "options": [
+            "travelled",
+            "has travelled",
+            "had travelled",
+            "travels"
+          ],
+          "answer": 2,
+          "explain": "'It was the first time' is followed by the past perfect."
+        }
+      ]
+    },
+    {
+      "id": "future-forms",
+      "title": "Future forms: will, going to, present continuous",
+      "rule": "Use will for spontaneous decisions and predictions, going to for plans and intentions, and the present continuous for fixed arrangements, often with a time and place.",
+      "examples": [
+        "I think the proposal will pass easily.",
+        "We are going to expand the workshop next year.",
+        "I am meeting the investors on Friday at noon."
+      ],
+      "questions": [
+        {
+          "q": "Don't worry — I ___ help you with the forms.",
+          "options": [
+            "am going to",
+            "will",
+            "am helping",
+            "help"
+          ],
+          "answer": 1,
+          "explain": "A decision made at the moment of speaking takes will."
+        },
+        {
+          "q": "They ___ a new warehouse; the plans were approved last week.",
+          "options": [
+            "will build",
+            "are building",
+            "build",
+            "built"
+          ],
+          "answer": 2,
+          "explain": "A fixed arrangement with approved plans takes the present continuous."
+        },
+        {
+          "q": "Look at those clouds — it ___ rain.",
+          "options": [
+            "will",
+            "is going to",
+            "rains",
+            "is raining"
+          ],
+          "answer": 1,
+          "explain": "Present evidence for a prediction takes going to."
+        },
+        {
+          "q": "I ___ probably ___ late tonight.",
+          "options": [
+            "am / working",
+            "will / be",
+            "am going to / be",
+            "was / being"
+          ],
+          "answer": 1,
+          "explain": "A prediction about the future with 'probably' takes will."
+        },
+        {
+          "q": "We ___ to relocate the office; it was decided in January.",
+          "options": [
+            "will move",
+            "are going to move",
+            "moved",
+            "move"
+          ],
+          "answer": 1,
+          "explain": "An intention or plan already decided takes going to."
+        },
+        {
+          "q": "The train ___ at 6:45 tomorrow morning.",
+          "options": [
+            "will leave",
+            "leaves",
+            "is going to leave",
+            "left"
+          ],
+          "answer": 1,
+          "explain": "Timetabled events take the present simple."
+        },
+        {
+          "q": "___ you ___ anything after the seminar?",
+          "options": [
+            "Will / do",
+            "Are / doing",
+            "Do / did",
+            "Are / going do"
+          ],
+          "answer": 1,
+          "explain": "Asking about someone's fixed arrangement takes the present continuous."
+        },
+        {
+          "q": "I promise I ___ tell anyone.",
+          "options": [
+            "am not going to",
+            "don't",
+            "won't",
+            "am not"
+          ],
+          "answer": 2,
+          "explain": "Promises about the future take will, here negative won't."
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "Articles: a, an, the and zero article",
+      "rule": "Use a or an for a singular countable noun mentioned for the first time, the when the listener knows exactly which one is meant, and no article for general plurals and abstract or mass nouns.",
+      "examples": [
+        "A survey was conducted; the survey covered 40 cities.",
+        "Honesty is essential in public life.",
+        "The internet has changed how students research."
+      ],
+      "questions": [
+        {
+          "q": "She is ___ honest employee.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": 1,
+          "explain": "The h in honest is silent, so the word starts with a vowel sound."
+        },
+        {
+          "q": "___ pollution in megacities is a serious concern.",
+          "options": [
+            "The",
+            "A",
+            "An",
+            "No article"
+          ],
+          "answer": 3,
+          "explain": "An abstract general concept takes no article."
+        },
+        {
+          "q": "We stayed at ___ hotel near ___ station; ___ hotel was basic.",
+          "options": [
+            "a / the / The",
+            "the / a / A",
+            "a / a / The",
+            "the / the / A"
+          ],
+          "answer": 0,
+          "explain": "First mention takes a; a specific known station takes the; second mention takes the."
+        },
+        {
+          "q": "___ Everest is the highest mountain in ___ world.",
+          "options": [
+            "The / the",
+            "No article / the",
+            "A / a",
+            "The / no article"
+          ],
+          "answer": 1,
+          "explain": "Single mountain names take no article, but 'the world' is fixed with the."
+        },
+        {
+          "q": "He works as ___ engineer for ___ software firm in ___ Germany.",
+          "options": [
+            "an / a / no article",
+            "a / the / the",
+            "an / the / the",
+            "the / a / no article"
+          ],
+          "answer": 0,
+          "explain": "Professions take a/an, a non-specific firm takes a, and countries take no article."
+        },
+        {
+          "q": "___ elderly often need ___ additional support in winter.",
+          "options": [
+            "The / no article",
+            "No article / the",
+            "A / an",
+            "An / the"
+          ],
+          "answer": 0,
+          "explain": "'The + adjective' refers to a group, and uncountable 'support' is general here."
+        },
+        {
+          "q": "This is ___ unique opportunity to join ___ EU programme.",
+          "options": [
+            "a / the",
+            "an / a",
+            "the / the",
+            "an / the"
+          ],
+          "answer": 0,
+          "explain": "'Unique' starts with a consonant sound, and the specific programme takes the."
+        },
+        {
+          "q": "___ poverty remains a challenge in ___ developing world.",
+          "options": [
+            "No article / the",
+            "The / no article",
+            "A / a",
+            "An / an"
+          ],
+          "answer": 0,
+          "explain": "Abstract 'poverty' is general, and 'the developing world' is a fixed phrase."
+        }
+      ]
+    },
+    {
+      "id": "quantifiers-countability",
+      "title": "Countable and uncountable nouns with quantifiers",
+      "rule": "Use many and few with countable nouns, much and little with uncountable nouns, and a lot of with both. Use fewer for countable and less for uncountable comparisons.",
+      "examples": [
+        "There are many reasons for the delay.",
+        "We received little feedback from the users.",
+        "Fewer students enrolled this term, so less money came in."
+      ],
+      "questions": [
+        {
+          "q": "How ___ information do you need?",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "several"
+          ],
+          "answer": 1,
+          "explain": "'Information' is uncountable, so it takes much."
+        },
+        {
+          "q": "There are ___ cars on the road this morning than usual.",
+          "options": [
+            "less",
+            "fewer",
+            "little",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Countable plural 'cars' takes fewer."
+        },
+        {
+          "q": "Only a ___ of students passed the oral exam.",
+          "options": [
+            "little",
+            "few",
+            "bit",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "'A few of + plural noun' is correct for countable students."
+        },
+        {
+          "q": "We made ___ progress in the first quarter.",
+          "options": [
+            "a few",
+            "many",
+            "little",
+            "several"
+          ],
+          "answer": 2,
+          "explain": "Uncountable 'progress' takes little; 'a little progress' would also work but 'a few' cannot."
+        },
+        {
+          "q": "She gave me some useful ___ about the course.",
+          "options": [
+            "advices",
+            "advice",
+            "an advice",
+            "advise"
+          ],
+          "answer": 1,
+          "explain": "'Advice' is uncountable and has no plural form."
+        },
+        {
+          "q": "___ of the equipment was damaged in transit.",
+          "options": [
+            "Many",
+            "A few",
+            "Several",
+            "Much"
+          ],
+          "answer": 3,
+          "explain": "Uncountable 'equipment' takes much."
+        },
+        {
+          "q": "There were ___ people at the launch than we expected.",
+          "options": [
+            "less",
+            "fewer",
+            "little",
+            "least"
+          ],
+          "answer": 1,
+          "explain": "Countable 'people' takes fewer in comparisons."
+        },
+        {
+          "q": "I need ___ minutes to finish this section.",
+          "options": [
+            "a little",
+            "a few",
+            "much",
+            "any"
+          ],
+          "answer": 1,
+          "explain": "Countable 'minutes' takes a few."
+        }
+      ]
+    },
+    {
+      "id": "comparatives-superlatives",
+      "title": "Comparatives and superlatives",
+      "rule": "Short adjectives add -er/-est; longer ones use more/most. Two-syllable adjectives ending in -y change y to i. Use as ... as for equality and the ... the for proportional change.",
+      "examples": [
+        "This method is cheaper than the alternative.",
+        "It was the most challenging task of the course.",
+        "The earlier you book, the cheaper the ticket."
+      ],
+      "questions": [
+        {
+          "q": "Online courses are becoming ___ popular than traditional ones.",
+          "options": [
+            "more",
+            "most",
+            "much",
+            "as"
+          ],
+          "answer": 0,
+          "explain": "'Popular' is a long adjective, so it takes more."
+        },
+        {
+          "q": "It was ___ decision of her career.",
+          "options": [
+            "the more difficult",
+            "the most difficult",
+            "more difficult",
+            "difficultest"
+          ],
+          "answer": 1,
+          "explain": "A long adjective takes the most for the superlative."
+        },
+        {
+          "q": "The second edition is ___ than the first.",
+          "options": [
+            "clearer",
+            "more clear",
+            "clearest",
+            "most clear"
+          ],
+          "answer": 0,
+          "explain": "'Clear' is a one-syllable adjective, so it takes -er."
+        },
+        {
+          "q": "Today's traffic is ___ than yesterday's.",
+          "options": [
+            "more bad",
+            "worse",
+            "badder",
+            "worst"
+          ],
+          "answer": 1,
+          "explain": "The comparative of bad is worse."
+        },
+        {
+          "q": "The city is ___ crowded ___ it was ten years ago.",
+          "options": [
+            "as / than",
+            "as / as",
+            "more / as",
+            "so / than"
+          ],
+          "answer": 1,
+          "explain": "Equality comparisons use the pattern as ... as."
+        },
+        {
+          "q": "The higher you climb, ___ the air becomes.",
+          "options": [
+            "the thinner",
+            "thinner",
+            "the thinnest",
+            "more thin"
+          ],
+          "answer": 0,
+          "explain": "Proportional change uses the pattern the + comparative, the + comparative."
+        },
+        {
+          "q": "Her results were far ___ than expected.",
+          "options": [
+            "good",
+            "well",
+            "better",
+            "best"
+          ],
+          "answer": 2,
+          "explain": "The comparative of well is better."
+        },
+        {
+          "q": "This is ___ airport in the country.",
+          "options": [
+            "busier",
+            "the busiest",
+            "busiest",
+            "more busy"
+          ],
+          "answer": 1,
+          "explain": "Superlatives take the and -est for short adjectives."
+        }
+      ]
+    },
+    {
+      "id": "modals-deduction",
+      "title": "Modals of deduction: must, might, can't",
+      "rule": "Use must when you are almost certain something is true, might or may when it is possible, and can't when you are almost certain it is impossible. Use the base verb after the modal.",
+      "examples": [
+        "The lights are on, so he must be home.",
+        "She might be stuck in traffic.",
+        "That can't be the final figure — it looks too low."
+      ],
+      "questions": [
+        {
+          "q": "The report is dated today, so it ___ be the latest version.",
+          "options": [
+            "can't",
+            "must",
+            "might not",
+            "shouldn't"
+          ],
+          "answer": 1,
+          "explain": "A strong conclusion from evidence takes must."
+        },
+        {
+          "q": "He ___ be at the office; I saw him board a flight an hour ago.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "could"
+          ],
+          "answer": 2,
+          "explain": "Evidence against the possibility takes can't."
+        },
+        {
+          "q": "She ___ be at lunch; her coat is still here.",
+          "options": [
+            "mustn't",
+            "can't",
+            "might",
+            "has to"
+          ],
+          "answer": 2,
+          "explain": "A possible explanation takes might."
+        },
+        {
+          "q": "They ___ have missed the train — the roads were closed.",
+          "options": [
+            "must",
+            "can't",
+            "should",
+            "would"
+          ],
+          "answer": 0,
+          "explain": "A confident conclusion about the past uses must have + participle."
+        },
+        {
+          "q": "That ___ be the correct answer; check the data again.",
+          "options": [
+            "might not",
+            "can't",
+            "must",
+            "could"
+          ],
+          "answer": 1,
+          "explain": "Almost certain impossibility takes can't."
+        },
+        {
+          "q": "The witness ___ seen the accident; she was inside all day.",
+          "options": [
+            "must have",
+            "can't have",
+            "should have",
+            "might have"
+          ],
+          "answer": 1,
+          "explain": "Past impossibility uses can't have + participle."
+        },
+        {
+          "q": "It ___ be him — his voice sounds completely different.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "has to"
+          ],
+          "answer": 2,
+          "explain": "Evidence rules the possibility out, so can't fits."
+        },
+        {
+          "q": "There ___ be a mistake; the totals do not match.",
+          "options": [
+            "can't",
+            "must",
+            "might not",
+            "needn't"
+          ],
+          "answer": 1,
+          "explain": "A confident conclusion from the evidence takes must."
+        }
+      ]
+    },
+    {
+      "id": "modals-obligation-advice",
+      "title": "Modals of obligation and advice",
+      "rule": "Use must for the speaker's strong obligation, have to for external rules, should or ought to for advice, and needn't or don't have to for the absence of obligation.",
+      "examples": [
+        "Applicants must submit two references.",
+        "Visitors have to wear a badge at all times.",
+        "You should rehearse your answers aloud."
+      ],
+      "questions": [
+        {
+          "q": "Students ___ to register before Friday; it is a faculty rule.",
+          "options": [
+            "must",
+            "have",
+            "should",
+            "ought"
+          ],
+          "answer": 1,
+          "explain": "An external rule takes have to; here 'have to' with to-register."
+        },
+        {
+          "q": "You ___ drink so much coffee before bed if you can't sleep.",
+          "options": [
+            "shouldn't",
+            "don't have to",
+            "mustn't to",
+            "needn't to"
+          ],
+          "answer": 0,
+          "explain": "Negative advice takes shouldn't."
+        },
+        {
+          "q": "Cabin crew ___ obey the captain without question.",
+          "options": [
+            "must",
+            "have",
+            "should to",
+            "ought"
+          ],
+          "answer": 0,
+          "explain": "A strong internal obligation takes must."
+        },
+        {
+          "q": "You ___ pay for the museum — entry is free on Sundays.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "shouldn't",
+            "can't"
+          ],
+          "answer": 1,
+          "explain": "No obligation takes don't have to, not mustn't which is prohibition."
+        },
+        {
+          "q": "Candidates ___ bring identification; it is required.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "have to",
+            "needn't"
+          ],
+          "answer": 2,
+          "explain": "A requirement takes have to."
+        },
+        {
+          "q": "You ___ see a doctor if the pain continues.",
+          "options": [
+            "ought",
+            "should",
+            "must to",
+            "have"
+          ],
+          "answer": 1,
+          "explain": "Advice takes should; ought would need to."
+        },
+        {
+          "q": "Passengers ___ smoke on this flight; it is forbidden.",
+          "options": [
+            "don't have to",
+            "needn't",
+            "mustn't",
+            "shouldn't have"
+          ],
+          "answer": 2,
+          "explain": "Prohibition takes mustn't."
+        },
+        {
+          "q": "We ___ book a table; the restaurant is usually empty.",
+          "options": [
+            "mustn't",
+            "needn't",
+            "shouldn't",
+            "can't"
+          ],
+          "answer": 1,
+          "explain": "Absence of necessity takes needn't."
+        }
+      ]
+    },
+    {
+      "id": "conditionals-0-1",
+      "title": "Conditionals: zero and first",
+      "rule": "Use the zero conditional (if + present, present) for general truths, and the first conditional (if + present, will) for realistic future possibilities. Never use will directly after if.",
+      "examples": [
+        "If you heat ice, it melts.",
+        "If the project is funded, we will hire two analysts.",
+        "We will finish early if the data arrives on time."
+      ],
+      "questions": [
+        {
+          "q": "If the alarm ___ , everyone evacuates immediately.",
+          "options": [
+            "will sound",
+            "sounds",
+            "would sound",
+            "sounded"
+          ],
+          "answer": 1,
+          "explain": "A zero conditional general truth uses the present simple after if."
+        },
+        {
+          "q": "If it ___ tomorrow, the match will be postponed.",
+          "options": [
+            "will rain",
+            "rains",
+            "rained",
+            "would rain"
+          ],
+          "answer": 1,
+          "explain": "The first conditional uses the present simple after if."
+        },
+        {
+          "q": "We ___ the deadline if we start today.",
+          "options": [
+            "meet",
+            "will meet",
+            "met",
+            "would meet"
+          ],
+          "answer": 1,
+          "explain": "The result clause of a first conditional takes will."
+        },
+        {
+          "q": "If you mix blue and yellow, you ___ green.",
+          "options": [
+            "will get",
+            "get",
+            "got",
+            "would get"
+          ],
+          "answer": 1,
+          "explain": "A general truth takes the present simple in both clauses."
+        },
+        {
+          "q": "If the Wi-Fi fails, I ___ my mobile data.",
+          "options": [
+            "use",
+            "will use",
+            "used",
+            "would use"
+          ],
+          "answer": 1,
+          "explain": "A realistic future possibility takes will in the result clause."
+        },
+        {
+          "q": "___ the results are verified, the paper cannot be published.",
+          "options": [
+            "If",
+            "Unless",
+            "When",
+            "Whether"
+          ],
+          "answer": 1,
+          "explain": "Unless means if not, which fits the required meaning here."
+        },
+        {
+          "q": "If she ___ the application tomorrow, they will confirm it next week.",
+          "options": [
+            "will send",
+            "sends",
+            "sent",
+            "would send"
+          ],
+          "answer": 1,
+          "explain": "The if-clause takes the present simple, not will."
+        },
+        {
+          "q": "What ___ you do if the funding ___ ?",
+          "options": [
+            "will / stops",
+            "would / will stop",
+            "will / will stop",
+            "did / stops"
+          ],
+          "answer": 0,
+          "explain": "A first-conditional question takes will in the result and the present after if."
+        }
+      ]
+    },
+    {
+      "id": "conditionals-2",
+      "title": "Second conditional",
+      "rule": "Use the second conditional (if + past simple, would + base verb) for imaginary or unlikely present or future situations. Use were for all subjects in formal English.",
+      "examples": [
+        "If I had more time, I would learn Korean.",
+        "If the company were greener, customers would notice.",
+        "She would travel more if she didn't work shifts."
+      ],
+      "questions": [
+        {
+          "q": "If I ___ you, I would apply for the grant.",
+          "options": [
+            "am",
+            "was",
+            "were",
+            "would be"
+          ],
+          "answer": 2,
+          "explain": "Formal second conditionals use were for all subjects."
+        },
+        {
+          "q": "If the city ___ more bike lanes, fewer people would drive.",
+          "options": [
+            "has",
+            "had",
+            "would have",
+            "will have"
+          ],
+          "answer": 1,
+          "explain": "The if-clause of a second conditional takes the past simple."
+        },
+        {
+          "q": "She would accept the offer if the salary ___ higher.",
+          "options": [
+            "is",
+            "was be",
+            "were",
+            "will be"
+          ],
+          "answer": 2,
+          "explain": "Imaginary conditions take were in careful English."
+        },
+        {
+          "q": "If they invested in training, staff ___ less.",
+          "options": [
+            "will leave",
+            "would leave",
+            "leave",
+            "left"
+          ],
+          "answer": 1,
+          "explain": "The result clause of a second conditional takes would."
+        },
+        {
+          "q": "What ___ you do if you ___ the lottery?",
+          "options": [
+            "will / win",
+            "would / won",
+            "would / win",
+            "did / won"
+          ],
+          "answer": 1,
+          "explain": "An imaginary situation takes would + base and the past simple."
+        },
+        {
+          "q": "If he ___ so busy, we could meet more often.",
+          "options": [
+            "isn't",
+            "weren't",
+            "won't be",
+            "wouldn't be"
+          ],
+          "answer": 1,
+          "explain": "A negative imaginary condition takes weren't."
+        },
+        {
+          "q": "I would help you if I ___ the answer myself.",
+          "options": [
+            "know",
+            "knew",
+            "would know",
+            "have known"
+          ],
+          "answer": 1,
+          "explain": "The if-clause takes the past simple for an unreal present."
+        },
+        {
+          "q": "If we lived closer, we ___ visit every weekend.",
+          "options": [
+            "will",
+            "would",
+            "do",
+            "did"
+          ],
+          "answer": 1,
+          "explain": "An imaginary result takes would + base verb."
+        }
+      ]
+    },
+    {
+      "id": "conditionals-3-mixed",
+      "title": "Third and mixed conditionals",
+      "rule": "Use the third conditional (if + past perfect, would have + participle) for unreal past situations. In mixed conditionals, a past condition can pair with a present result (would + base).",
+      "examples": [
+        "If we had booked earlier, we would have paid half the price.",
+        "If she had studied medicine, she would be a surgeon now.",
+        "They wouldn't have missed the flight if the taxi had come."
+      ],
+      "questions": [
+        {
+          "q": "If I ___ about the seminar, I would have attended.",
+          "options": [
+            "knew",
+            "had known",
+            "know",
+            "would know"
+          ],
+          "answer": 1,
+          "explain": "The if-clause of a third conditional takes the past perfect."
+        },
+        {
+          "q": "They ___ the deadline if they had started sooner.",
+          "options": [
+            "would meet",
+            "would have met",
+            "will meet",
+            "met"
+          ],
+          "answer": 1,
+          "explain": "An unreal past result takes would have + participle."
+        },
+        {
+          "q": "If she had taken the job, she ___ in Berlin now.",
+          "options": [
+            "would be",
+            "would have been",
+            "will be",
+            "was"
+          ],
+          "answer": 0,
+          "explain": "A past condition with a present result is a mixed conditional: would + base."
+        },
+        {
+          "q": "We wouldn't be lost now if you ___ the map.",
+          "options": [
+            "brought",
+            "had brought",
+            "have brought",
+            "bring"
+          ],
+          "answer": 1,
+          "explain": "A past condition with a present result takes the past perfect in the if-clause."
+        },
+        {
+          "q": "If the pilot ___ the warning, the accident might have been avoided.",
+          "options": [
+            "saw",
+            "had seen",
+            "has seen",
+            "sees"
+          ],
+          "answer": 1,
+          "explain": "An unreal past condition takes the past perfect."
+        },
+        {
+          "q": "___ harder, he would have passed the exam.",
+          "options": [
+            "If he studied",
+            "Had he studied",
+            "Does he study",
+            "Should he study"
+          ],
+          "answer": 1,
+          "explain": "Had + subject without if is the formal inversion of the third conditional."
+        },
+        {
+          "q": "If they had listened to the forecast, they ___ their tents in the floodplain.",
+          "options": [
+            "won't put",
+            "wouldn't have put",
+            "didn't put",
+            "wouldn't put"
+          ],
+          "answer": 1,
+          "explain": "A negative unreal past result takes wouldn't have + participle."
+        },
+        {
+          "q": "I ___ that email if I had read the policy first.",
+          "options": [
+            "didn't send",
+            "wouldn't have sent",
+            "won't send",
+            "wouldn't send"
+          ],
+          "answer": 1,
+          "explain": "An unreal past action avoided takes wouldn't have + participle."
+        }
+      ]
+    },
+    {
+      "id": "passive-voice",
+      "title": "The passive voice",
+      "rule": "Form the passive with be + past participle. Use it when the doer is unknown, unimportant or obvious, which is common in academic and report writing.",
+      "examples": [
+        "The samples were analysed in a certified laboratory.",
+        "Over 200 participants were interviewed for the study.",
+        "The results will be published next month."
+      ],
+      "questions": [
+        {
+          "q": "The bridge ___ in 1998 and ___ last year.",
+          "options": [
+            "was built / was repaired",
+            "built / repaired",
+            "was built / repaired",
+            "is built / is repaired"
+          ],
+          "answer": 0,
+          "explain": "Both actions are passive past events, so was + participle is needed twice."
+        },
+        {
+          "q": "Interviews ___ next week.",
+          "options": [
+            "will conduct",
+            "will be conducted",
+            "are conducted",
+            "have conducted"
+          ],
+          "answer": 1,
+          "explain": "A future passive takes will be + past participle."
+        },
+        {
+          "q": "The vaccine ___ by a team in Berlin.",
+          "options": [
+            "developed",
+            "was developed",
+            "is developing",
+            "has developing"
+          ],
+          "answer": 1,
+          "explain": "The agent with 'by' confirms a passive construction in the past."
+        },
+        {
+          "q": "English ___ in more than fifty countries.",
+          "options": [
+            "speaks",
+            "is spoken",
+            "is speaking",
+            "spoken"
+          ],
+          "answer": 1,
+          "explain": "A general present fact in passive form takes is + past participle."
+        },
+        {
+          "q": "The report ___ at the moment.",
+          "options": [
+            "is being printed",
+            "is printed",
+            "prints",
+            "has been print"
+          ],
+          "answer": 0,
+          "explain": "A passive action in progress takes is being + past participle."
+        },
+        {
+          "q": "She ___ to lead the new department.",
+          "options": [
+            "has appointed",
+            "has been appointed",
+            "is appointing",
+            "appoint"
+          ],
+          "answer": 1,
+          "explain": "The present perfect passive takes has been + past participle."
+        },
+        {
+          "q": "The window ___ by the storm last night.",
+          "options": [
+            "broke",
+            "was broken",
+            "is broken",
+            "has broke"
+          ],
+          "answer": 1,
+          "explain": "A completed passive event with an agent takes was + past participle."
+        },
+        {
+          "q": "Mistakes ___ when people rush.",
+          "options": [
+            "make",
+            "are made",
+            "are making",
+            "made"
+          ],
+          "answer": 1,
+          "explain": "A general truth in the passive takes are + past participle."
+        }
+      ]
+    },
+    {
+      "id": "reported-speech",
+      "title": "Reported speech",
+      "rule": "When reporting a past statement, shift the tense one step back: present becomes past, past becomes past perfect. Pronouns and time words also change (today becomes that day, tomorrow becomes the next day).",
+      "examples": [
+        "She said she was preparing for IELTS.",
+        "He told me he had submitted the form the day before.",
+        "They announced the results would arrive the following week."
+      ],
+      "questions": [
+        {
+          "q": "\"I am tired,\" he said. → He said he ___ tired.",
+          "options": [
+            "is",
+            "was",
+            "has been",
+            "will be"
+          ],
+          "answer": 1,
+          "explain": "Present simple shifts back to past simple in reported speech."
+        },
+        {
+          "q": "\"I finished the essay,\" she said. → She said she ___ the essay.",
+          "options": [
+            "finished",
+            "had finished",
+            "has finished",
+            "finishes"
+          ],
+          "answer": 1,
+          "explain": "Past simple shifts back to the past perfect."
+        },
+        {
+          "q": "\"I will call you,\" he said. → He said he ___ me.",
+          "options": [
+            "will call",
+            "would call",
+            "called",
+            "is calling"
+          ],
+          "answer": 1,
+          "explain": "Will becomes would in reported speech."
+        },
+        {
+          "q": "\"We are leaving tomorrow,\" they said. → They said they were leaving ___.",
+          "options": [
+            "tomorrow",
+            "yesterday",
+            "the next day",
+            "that yesterday"
+          ],
+          "answer": 2,
+          "explain": "Time expressions shift: tomorrow becomes the next day."
+        },
+        {
+          "q": "\"Have you seen my keys?\" she asked. → She asked ___ my keys.",
+          "options": [
+            "if I had seen",
+            "did I see",
+            "that I saw",
+            "if have I seen"
+          ],
+          "answer": 0,
+          "explain": "Reported yes/no questions use if/whether plus statement word order."
+        },
+        {
+          "q": "\"Where do you live?\" he asked. → He asked where ___.",
+          "options": [
+            "do I live",
+            "I lived",
+            "I do live",
+            "did I live"
+          ],
+          "answer": 1,
+          "explain": "Reported wh-questions keep statement word order without do."
+        },
+        {
+          "q": "\"Don't touch the equipment,\" the guide said. → The guide told us ___ the equipment.",
+          "options": [
+            "don't touch",
+            "not to touch",
+            "to don't touch",
+            "didn't touch"
+          ],
+          "answer": 1,
+          "explain": "Negative commands report as told + object + not to + base verb."
+        },
+        {
+          "q": "\"I can swim,\" she said. → She said she ___ swim.",
+          "options": [
+            "can",
+            "could",
+            "can to",
+            "would can"
+          ],
+          "answer": 1,
+          "explain": "Can shifts back to could in reported speech."
+        }
+      ]
+    },
+    {
+      "id": "relative-clauses",
+      "title": "Relative clauses: who, which, that, whose",
+      "rule": "Use who for people, which for things, that for both in defining clauses, and whose for possession. In non-defining clauses (between commas) never use that.",
+      "examples": [
+        "The candidate who prepared daily passed easily.",
+        "The essay, which took three hours, scored band 7.",
+        "Students whose essays were late lost marks."
+      ],
+      "questions": [
+        {
+          "q": "The tutor ___ corrected my essays lives nearby.",
+          "options": [
+            "which",
+            "who",
+            "whose",
+            "whom"
+          ],
+          "answer": 1,
+          "explain": "A person as the subject of the clause takes who."
+        },
+        {
+          "q": "The book ___ changed my study habits is out of print.",
+          "options": [
+            "who",
+            "whose",
+            "that",
+            "whom"
+          ],
+          "answer": 2,
+          "explain": "A thing as the subject of a defining clause takes that or which."
+        },
+        {
+          "q": "My supervisor, ___ has taught for 30 years, is retiring.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": 1,
+          "explain": "Non-defining clauses about people take who, never that."
+        },
+        {
+          "q": "The candidate ___ pronunciation impressed the examiner got band 8.",
+          "options": [
+            "who",
+            "whose",
+            "which",
+            "that"
+          ],
+          "answer": 1,
+          "explain": "Possession takes whose."
+        },
+        {
+          "q": "The city ___ I grew up has changed a lot.",
+          "options": [
+            "which",
+            "that",
+            "where",
+            "who"
+          ],
+          "answer": 2,
+          "explain": "A place adverbial takes where."
+        },
+        {
+          "q": "The report, ___ was 40 pages long, arrived late.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "whose"
+          ],
+          "answer": 1,
+          "explain": "A non-defining clause about a thing takes which."
+        },
+        {
+          "q": "The people ___ I spoke were very helpful.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "to whom"
+          ],
+          "answer": 3,
+          "explain": "With the preposition, the formal form is to whom; the preposition cannot be dropped here."
+        },
+        {
+          "q": "Everything ___ he said turned out to be true.",
+          "options": [
+            "which",
+            "who",
+            "that",
+            "whose"
+          ],
+          "answer": 2,
+          "explain": "After everything/all/something, the relative pronoun is that."
+        }
+      ]
+    },
+    {
+      "id": "gerund-vs-infinitive",
+      "title": "Verb + gerund or infinitive",
+      "rule": "Some verbs take a gerund (enjoy, avoid, suggest, mind), some take an infinitive (decide, hope, refuse, afford), and a few change meaning (stop to smoke vs stop smoking).",
+      "examples": [
+        "I avoid checking email after dinner.",
+        "She decided to resit the exam.",
+        "He stopped to rest halfway up the hill."
+      ],
+      "questions": [
+        {
+          "q": "I can't afford ___ a new laptop right now.",
+          "options": [
+            "buying",
+            "to buy",
+            "buy",
+            "bought"
+          ],
+          "answer": 1,
+          "explain": "Afford takes the infinitive with to."
+        },
+        {
+          "q": "She suggested ___ the meeting until Monday.",
+          "options": [
+            "to postpone",
+            "postpone",
+            "postponing",
+            "postponed"
+          ],
+          "answer": 2,
+          "explain": "Suggest takes a gerund."
+        },
+        {
+          "q": "He avoided ___ about the exam results.",
+          "options": [
+            "to talk",
+            "talking",
+            "talk",
+            "talked"
+          ],
+          "answer": 1,
+          "explain": "Avoid takes a gerund."
+        },
+        {
+          "q": "We decided ___ the launch by two weeks.",
+          "options": [
+            "delaying",
+            "delay",
+            "to delay",
+            "delayed"
+          ],
+          "answer": 2,
+          "explain": "Decide takes the infinitive with to."
+        },
+        {
+          "q": "Would you mind ___ the window?",
+          "options": [
+            "to open",
+            "open",
+            "opening",
+            "opened"
+          ],
+          "answer": 2,
+          "explain": "Mind takes a gerund."
+        },
+        {
+          "q": "I stopped ___ coffee because it kept me awake.",
+          "options": [
+            "to drink",
+            "drinking",
+            "drink",
+            "drunk"
+          ],
+          "answer": 1,
+          "explain": "Stop + gerund means quitting the activity itself."
+        },
+        {
+          "q": "On the way home she stopped ___ some bread.",
+          "options": [
+            "buying",
+            "buy",
+            "to buy",
+            "bought"
+          ],
+          "answer": 2,
+          "explain": "Stop + infinitive means pausing in order to do something."
+        },
+        {
+          "q": "They hope ___ the contract this week.",
+          "options": [
+            "signing",
+            "sign",
+            "to sign",
+            "signed"
+          ],
+          "answer": 2,
+          "explain": "Hope takes the infinitive with to."
+        }
+      ]
+    },
+    {
+      "id": "wish-if-only",
+      "title": "Wishes: wish and if only",
+      "rule": "Use wish/if only + past simple for present regrets, past perfect for past regrets, and would for annoying behaviour you want to change.",
+      "examples": [
+        "I wish I had more time to revise.",
+        "If only I had started preparing earlier.",
+        "I wish my neighbour would stop playing music at night."
+      ],
+      "questions": [
+        {
+          "q": "I wish I ___ fluent in German.",
+          "options": [
+            "am",
+            "was",
+            "were",
+            "will be"
+          ],
+          "answer": 2,
+          "explain": "A present wish takes the past subjunctive were for all subjects."
+        },
+        {
+          "q": "If only I ___ the question more carefully before answering.",
+          "options": [
+            "read",
+            "had read",
+            "have read",
+            "would read"
+          ],
+          "answer": 1,
+          "explain": "A regret about the past takes the past perfect."
+        },
+        {
+          "q": "She wishes she ___ the offer last year.",
+          "options": [
+            "accepted",
+            "had accepted",
+            "accepts",
+            "would accept"
+          ],
+          "answer": 1,
+          "explain": "A past regret takes the past perfect after wish."
+        },
+        {
+          "q": "I wish it ___ raining; the match is cancelled again.",
+          "options": [
+            "stops",
+            "stopped",
+            "would stop",
+            "had stopped"
+          ],
+          "answer": 2,
+          "explain": "A wish for someone or something to change its behaviour takes would."
+        },
+        {
+          "q": "He wishes he ___ so much money on the course.",
+          "options": [
+            "didn't spend",
+            "hadn't spent",
+            "doesn't spend",
+            "wouldn't spend"
+          ],
+          "answer": 1,
+          "explain": "A regret about a past action takes the past perfect."
+        },
+        {
+          "q": "If only we ___ more time before the deadline!",
+          "options": [
+            "have",
+            "had",
+            "would have",
+            "will have"
+          ],
+          "answer": 1,
+          "explain": "A present wish takes the past simple."
+        },
+        {
+          "q": "I wish my brother ___ his room; it drives me crazy.",
+          "options": [
+            "cleans",
+            "would clean",
+            "cleaned",
+            "had cleaned"
+          ],
+          "answer": 1,
+          "explain": "An annoying repeated behaviour you want changed takes would."
+        },
+        {
+          "q": "She wishes she ___ abroad when she had the chance.",
+          "options": [
+            "studied",
+            "had studied",
+            "studies",
+            "would study"
+          ],
+          "answer": 1,
+          "explain": "A missed past opportunity takes the past perfect."
+        }
+      ]
+    },
+    {
+      "id": "used-to-would",
+      "title": "Past habits: used to and would",
+      "rule": "Use used to + base verb for past states and habits that are no longer true. Would also describes repeated past actions, but not past states. Use the question and negative with did: Did you use to...?",
+      "examples": [
+        "I used to live in Shiraz.",
+        "Every summer we would drive to the coast.",
+        "She didn't use to drink coffee."
+      ],
+      "questions": [
+        {
+          "q": "I ___ have a bicycle, but I sold it.",
+          "options": [
+            "would",
+            "used to",
+            "use to",
+            "am used to"
+          ],
+          "answer": 1,
+          "explain": "A past state takes used to; would cannot describe states."
+        },
+        {
+          "q": "Every winter we ___ skate on the frozen lake.",
+          "options": [
+            "used to",
+            "would",
+            "use to",
+            "are used to"
+          ],
+          "answer": 1,
+          "explain": "A repeated past action fits would (used to is also possible, but the state-less habit with 'every winter' matches would)."
+        },
+        {
+          "q": "___ you use to play chess as a child?",
+          "options": [
+            "Did",
+            "Do",
+            "Were",
+            "Have"
+          ],
+          "answer": 0,
+          "explain": "The question form of used to takes did + use to."
+        },
+        {
+          "q": "He ___ like fish, but now he loves it.",
+          "options": [
+            "wouldn't",
+            "didn't use to",
+            "doesn't use to",
+            "isn't used to"
+          ],
+          "answer": 1,
+          "explain": "A negative past state takes didn't use to."
+        },
+        {
+          "q": "I am ___ the cold weather now.",
+          "options": [
+            "used to",
+            "use to",
+            "would",
+            "used"
+          ],
+          "answer": 0,
+          "explain": "Be used to + noun/gerund means being accustomed to something."
+        },
+        {
+          "q": "When we were kids, we ___ spend hours in the library.",
+          "options": [
+            "used to",
+            "use to",
+            "are used to",
+            "using to"
+          ],
+          "answer": 0,
+          "explain": "A repeated past habit takes used to."
+        },
+        {
+          "q": "There ___ be a cinema on this corner.",
+          "options": [
+            "would",
+            "used to",
+            "use to",
+            "is used to"
+          ],
+          "answer": 1,
+          "explain": "A past state that no longer exists takes used to."
+        },
+        {
+          "q": "She isn't ___ to speaking in public yet.",
+          "options": [
+            "use",
+            "used",
+            "would",
+            "using"
+          ],
+          "answer": 1,
+          "explain": "Be used to + gerund means accustomed to, with used spelled with d."
+        }
+      ]
+    },
+    {
+      "id": "have-something-done",
+      "title": "Causative: have something done",
+      "rule": "Use have/get + object + past participle when someone else does a service for you: I had my car repaired. The past participle agrees with the object, not with you.",
+      "examples": [
+        "I had my eyes tested last week.",
+        "We are having the kitchen repainted.",
+        "She got her essay checked by a tutor."
+      ],
+      "questions": [
+        {
+          "q": "I ___ my car serviced every six months.",
+          "options": [
+            "have",
+            "have had",
+            "am having",
+            "had"
+          ],
+          "answer": 0,
+          "explain": "A regular service takes the present simple of have + object + participle."
+        },
+        {
+          "q": "She ___ her hair cut yesterday.",
+          "options": [
+            "cut",
+            "had",
+            "has",
+            "was cutting"
+          ],
+          "answer": 1,
+          "explain": "A completed causative event takes had + object + past participle."
+        },
+        {
+          "q": "We ___ the roof repaired at the moment.",
+          "options": [
+            "have",
+            "are having",
+            "had",
+            "will have"
+          ],
+          "answer": 1,
+          "explain": "A causative action in progress takes are having + object + participle."
+        },
+        {
+          "q": "He ___ his phone stolen on the bus.",
+          "options": [
+            "had",
+            "stole",
+            "has stealing",
+            "was had"
+          ],
+          "answer": 0,
+          "explain": "Something unwanted done to you also uses had + object + participle."
+        },
+        {
+          "q": "You should ___ that tooth checked.",
+          "options": [
+            "check",
+            "have",
+            "checked",
+            "to check"
+          ],
+          "answer": 1,
+          "explain": "The causative pattern is have + object + past participle."
+        },
+        {
+          "q": "They ___ their house painted before selling it.",
+          "options": [
+            "painted",
+            "got",
+            "have paint",
+            "are paint"
+          ],
+          "answer": 1,
+          "explain": "Get can replace have in the causative: got + object + participle."
+        },
+        {
+          "q": "I ___ my essays proofread before I submit them.",
+          "options": [
+            "proofread",
+            "have",
+            "am proofreading",
+            "had"
+          ],
+          "answer": 1,
+          "explain": "A habitual service takes the present simple have + object + participle."
+        },
+        {
+          "q": "Where did you ___ your suit made?",
+          "options": [
+            "made",
+            "have",
+            "had",
+            "making"
+          ],
+          "answer": 1,
+          "explain": "In questions with did, the causative verb stays in the base form: have."
+        }
+      ]
+    },
+    {
+      "id": "phrasal-verbs",
+      "title": "Common phrasal verbs",
+      "rule": "Phrasal verbs combine a verb with a particle and often have an idiomatic meaning. Separable ones allow the object between verb and particle; inseparable ones do not.",
+      "examples": [
+        "The meeting was put off until Thursday.",
+        "She is looking forward to the interview.",
+        "He came up with a creative solution."
+      ],
+      "questions": [
+        {
+          "q": "The flight was ___ because of fog.",
+          "options": [
+            "put off",
+            "put on",
+            "taken off",
+            "given off"
+          ],
+          "answer": 0,
+          "explain": "Put off means postponed."
+        },
+        {
+          "q": "I'm really looking ___ to the holiday.",
+          "options": [
+            "up",
+            "after",
+            "forward",
+            "out"
+          ],
+          "answer": 2,
+          "explain": "Look forward to means anticipate with pleasure."
+        },
+        {
+          "q": "She had to ___ her presentation at short notice.",
+          "options": [
+            "carry out",
+            "put up with",
+            "come up with",
+            "get over"
+          ],
+          "answer": 0,
+          "explain": "Carry out means perform or conduct."
+        },
+        {
+          "q": "He finds it hard to ___ criticism.",
+          "options": [
+            "put up with",
+            "look after",
+            "turn up",
+            "drop off"
+          ],
+          "answer": 0,
+          "explain": "Put up with means tolerate."
+        },
+        {
+          "q": "The company is ___ a new training scheme.",
+          "options": [
+            "bringing in",
+            "breaking down",
+            "cutting off",
+            "looking up"
+          ],
+          "answer": 0,
+          "explain": "Bring in means introduce."
+        },
+        {
+          "q": "Please ___ the report before you submit it.",
+          "options": [
+            "look after",
+            "go through",
+            "come across",
+            "get on"
+          ],
+          "answer": 1,
+          "explain": "Go through means examine carefully."
+        },
+        {
+          "q": "I ___ an old friend at the airport.",
+          "options": [
+            "ran out of",
+            "came across",
+            "looked into",
+            "got over"
+          ],
+          "answer": 1,
+          "explain": "Come across means meet by chance."
+        },
+        {
+          "q": "We've ___ time, so let's hurry.",
+          "options": [
+            "run out of",
+            "run into",
+            "looked up",
+            "turned down"
+          ],
+          "answer": 0,
+          "explain": "Run out of means have none left."
+        }
+      ]
+    },
+    {
+      "id": "question-tags",
+      "title": "Question tags",
+      "rule": "A positive statement takes a negative tag and a negative statement takes a positive tag. Repeat the auxiliary; if there is none, use do/does/did. After I am, the tag is aren't I.",
+      "examples": [
+        "You've finished, haven't you?",
+        "She doesn't drive, does she?",
+        "I'm late, aren't I?"
+      ],
+      "questions": [
+        {
+          "q": "You live in Tehran, ___?",
+          "options": [
+            "do you",
+            "don't you",
+            "aren't you",
+            "didn't you"
+          ],
+          "answer": 1,
+          "explain": "A positive statement with no auxiliary takes don't you."
+        },
+        {
+          "q": "She can swim, ___?",
+          "options": [
+            "can't she",
+            "can she",
+            "doesn't she",
+            "isn't she"
+          ],
+          "answer": 0,
+          "explain": "The tag repeats the auxiliary can in negative form."
+        },
+        {
+          "q": "He didn't call, ___?",
+          "options": [
+            "did he",
+            "didn't he",
+            "does he",
+            "was he"
+          ],
+          "answer": 0,
+          "explain": "A negative statement takes a positive tag with did."
+        },
+        {
+          "q": "I'm on the list, ___?",
+          "options": [
+            "am not I",
+            "aren't I",
+            "don't I",
+            "amn't I"
+          ],
+          "answer": 1,
+          "explain": "The standard tag after I am is aren't I."
+        },
+        {
+          "q": "They've arrived, ___?",
+          "options": [
+            "haven't they",
+            "didn't they",
+            "don't they",
+            "have they"
+          ],
+          "answer": 0,
+          "explain": "A positive present perfect statement takes haven't they."
+        },
+        {
+          "q": "Let's start, ___?",
+          "options": [
+            "will we",
+            "shall we",
+            "do we",
+            "don't we"
+          ],
+          "answer": 1,
+          "explain": "Suggestions with let's take the tag shall we."
+        },
+        {
+          "q": "There was a delay, ___?",
+          "options": [
+            "wasn't it",
+            "wasn't there",
+            "didn't there",
+            "was there"
+          ],
+          "answer": 1,
+          "explain": "With there is/there was, the tag repeats there."
+        },
+        {
+          "q": "Nobody phoned, ___?",
+          "options": [
+            "did they",
+            "didn't they",
+            "did he",
+            "didn't he"
+          ],
+          "answer": 0,
+          "explain": "Nobody is treated as negative, so the tag is positive, with they as pronoun."
+        }
+      ]
+    },
+    {
+      "id": "too-enough",
+      "title": "Too and enough",
+      "rule": "Too comes before an adjective (too expensive) and means more than necessary. Enough comes after an adjective (old enough) but before a noun (enough money).",
+      "examples": [
+        "The flat is too small for a family.",
+        "He isn't experienced enough for the role.",
+        "We don't have enough data yet."
+      ],
+      "questions": [
+        {
+          "q": "The box is ___ heavy to lift alone.",
+          "options": [
+            "enough",
+            "too",
+            "very",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Too + adjective means more than necessary."
+        },
+        {
+          "q": "She isn't old ___ to rent a car.",
+          "options": [
+            "too",
+            "enough",
+            "very",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Enough follows the adjective."
+        },
+        {
+          "q": "We didn't have ___ time to visit the museum.",
+          "options": [
+            "too",
+            "enough",
+            "very",
+            "much of"
+          ],
+          "answer": 1,
+          "explain": "Enough comes before a noun."
+        },
+        {
+          "q": "The coffee is ___ hot to drink right now.",
+          "options": [
+            "enough",
+            "too",
+            "so",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Too + adjective + to-infinitive is the pattern for excess."
+        },
+        {
+          "q": "He speaks quickly ___ for beginners.",
+          "options": [
+            "too",
+            "enough",
+            "very",
+            "much"
+          ],
+          "answer": 0,
+          "explain": "Too much speed is the meaning, so too + adverb fits."
+        },
+        {
+          "q": "Are there ___ chairs for everyone?",
+          "options": [
+            "too",
+            "enough",
+            "very",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Enough precedes the plural noun chairs."
+        },
+        {
+          "q": "This task is ___ difficult for a beginner.",
+          "options": [
+            "enough",
+            "too",
+            "so",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Too + adjective expresses excess difficulty."
+        },
+        {
+          "q": "The report was clear ___ for the board to approve.",
+          "options": [
+            "too",
+            "enough",
+            "very",
+            "much"
+          ],
+          "answer": 1,
+          "explain": "Adjective + enough + to-infinitive expresses sufficiency."
+        }
+      ]
+    },
+    {
+      "id": "so-such",
+      "title": "So and such for emphasis",
+      "rule": "Use so before an adjective or adverb (so difficult) and such before a noun phrase, usually with a/an (such a difficult exam). With plural or uncountable nouns use such without a.",
+      "examples": [
+        "The lecture was so boring that half the audience left.",
+        "It was such a long journey that we arrived exhausted.",
+        "They gave such good advice that we followed all of it."
+      ],
+      "questions": [
+        {
+          "q": "The exam was ___ difficult that many failed.",
+          "options": [
+            "such",
+            "so",
+            "very",
+            "too"
+          ],
+          "answer": 1,
+          "explain": "So + adjective + that is the pattern."
+        },
+        {
+          "q": "It was ___ a good course that I recommended it.",
+          "options": [
+            "so",
+            "such",
+            "very",
+            "too"
+          ],
+          "answer": 1,
+          "explain": "Such + a + adjective + noun is the pattern."
+        },
+        {
+          "q": "She has ___ many friends here.",
+          "options": [
+            "so",
+            "such",
+            "too much",
+            "such a"
+          ],
+          "answer": 0,
+          "explain": "So is used before many, few, much and little."
+        },
+        {
+          "q": "They made ___ terrible mistakes that the project failed.",
+          "options": [
+            "such",
+            "so",
+            "such a",
+            "too"
+          ],
+          "answer": 0,
+          "explain": "Such + adjective + plural noun takes no article."
+        },
+        {
+          "q": "The weather was ___ awful that we stayed in.",
+          "options": [
+            "such",
+            "so",
+            "such an",
+            "too"
+          ],
+          "answer": 1,
+          "explain": "So + adjective is correct before an adjective alone."
+        },
+        {
+          "q": "It was ___ boring lecture that people left early.",
+          "options": [
+            "so",
+            "such a",
+            "so a",
+            "too"
+          ],
+          "answer": 1,
+          "explain": "Such + a + adjective + singular noun is the pattern."
+        },
+        {
+          "q": "He runs ___ fast that nobody can catch him.",
+          "options": [
+            "such",
+            "so",
+            "too",
+            "very"
+          ],
+          "answer": 1,
+          "explain": "So + adverb + that is correct."
+        },
+        {
+          "q": "We had ___ little notice that we couldn't prepare.",
+          "options": [
+            "so",
+            "such",
+            "such a",
+            "too"
+          ],
+          "answer": 0,
+          "explain": "So is used before little, much, few and many."
+        }
+      ]
+    },
+    {
+      "id": "linking-words",
+      "title": "Linking words: however, therefore, moreover",
+      "rule": "Use however for contrast, therefore for result, moreover or in addition for adding points, and for example or for instance for illustration. These adverbs start a new sentence or follow a semicolon.",
+      "examples": [
+        "The plan was sound; however, funding was lacking.",
+        "Demand rose sharply; therefore, prices increased.",
+        "The method is cheap. Moreover, it is easy to scale."
+      ],
+      "questions": [
+        {
+          "q": "The device is cheap; ___, it breaks easily.",
+          "options": [
+            "therefore",
+            "however",
+            "moreover",
+            "for example"
+          ],
+          "answer": 1,
+          "explain": "A contrast between cheapness and fragility takes however."
+        },
+        {
+          "q": "The road was closed; ___, we arrived an hour late.",
+          "options": [
+            "however",
+            "therefore",
+            "moreover",
+            "for instance"
+          ],
+          "answer": 1,
+          "explain": "A result takes therefore."
+        },
+        {
+          "q": "The diet is healthy. ___, it is inexpensive.",
+          "options": [
+            "However",
+            "Therefore",
+            "Moreover",
+            "Nevertheless"
+          ],
+          "answer": 2,
+          "explain": "An added supporting point takes moreover."
+        },
+        {
+          "q": "Some habits harm concentration; ___, late-night scrolling.",
+          "options": [
+            "for example",
+            "therefore",
+            "however",
+            "moreover"
+          ],
+          "answer": 0,
+          "explain": "An illustration of the previous point takes for example."
+        },
+        {
+          "q": "___ the price, many customers bought the product.",
+          "options": [
+            "However",
+            "Despite",
+            "Because",
+            "Therefore"
+          ],
+          "answer": 1,
+          "explain": "Despite + noun phrase expresses contrast before a noun."
+        },
+        {
+          "q": "He missed the deadline; ___, he lost the contract.",
+          "options": [
+            "however",
+            "consequently",
+            "moreover",
+            "although"
+          ],
+          "answer": 1,
+          "explain": "A consequence takes consequently."
+        },
+        {
+          "q": "___ it rained heavily, the event continued.",
+          "options": [
+            "Because",
+            "Although",
+            "Therefore",
+            "So"
+          ],
+          "answer": 1,
+          "explain": "Contrast between clauses takes although."
+        },
+        {
+          "q": "The data were incomplete; ___, the conclusions are tentative.",
+          "options": [
+            "moreover",
+            "thus",
+            "however",
+            "for example"
+          ],
+          "answer": 1,
+          "explain": "A logical result in formal writing takes thus."
+        }
+      ]
+    },
+    {
+      "id": "future-continuous-perfect",
+      "title": "Future continuous and future perfect",
+      "rule": "Use will be + -ing for an action in progress at a future time, and will have + past participle for an action completed before a future point, often with by.",
+      "examples": [
+        "This time tomorrow we will be flying to Rome.",
+        "By 2030 the factory will have doubled its output.",
+        "Don't call at nine; I will be driving."
+      ],
+      "questions": [
+        {
+          "q": "At 10 p.m. tonight I ___ for my exam.",
+          "options": [
+            "will revise",
+            "will be revising",
+            "will have revised",
+            "revise"
+          ],
+          "answer": 1,
+          "explain": "An action in progress at a future moment takes will be + -ing."
+        },
+        {
+          "q": "By next June she ___ her degree.",
+          "options": [
+            "will finish",
+            "will be finishing",
+            "will have finished",
+            "finishes"
+          ],
+          "answer": 2,
+          "explain": "Completion before a future point takes will have + participle."
+        },
+        {
+          "q": "This time next week we ___ on the beach.",
+          "options": [
+            "will lie",
+            "will be lying",
+            "will have lain",
+            "lie"
+          ],
+          "answer": 1,
+          "explain": "An imagined future moment in progress takes will be + -ing."
+        },
+        {
+          "q": "By Friday the team ___ the prototype.",
+          "options": [
+            "will test",
+            "will be testing",
+            "will have tested",
+            "tests"
+          ],
+          "answer": 2,
+          "explain": "'By Friday' points to completion, so the future perfect fits."
+        },
+        {
+          "q": "Don't phone at eight; I ___ dinner.",
+          "options": [
+            "will cook",
+            "will be cooking",
+            "will have cooked",
+            "cook"
+          ],
+          "answer": 1,
+          "explain": "An action in progress at that time takes will be + -ing."
+        },
+        {
+          "q": "In ten years the city ___ its metro network twice over.",
+          "options": [
+            "will expand",
+            "will be expanding",
+            "will have expanded",
+            "expands"
+          ],
+          "answer": 2,
+          "explain": "A completion measured against a future point takes the future perfect."
+        },
+        {
+          "q": "Tomorrow afternoon the jury ___ their verdict.",
+          "options": [
+            "will consider",
+            "will be considering",
+            "will have considered",
+            "consider"
+          ],
+          "answer": 1,
+          "explain": "A future action viewed as in progress takes will be + -ing."
+        },
+        {
+          "q": "By the time you arrive, we ___ already ___.",
+          "options": [
+            "will / eat",
+            "will be / eating",
+            "will have / eaten",
+            "have / eaten"
+          ],
+          "answer": 2,
+          "explain": "Completion before another future event takes the future perfect."
+        }
+      ]
+    },
+    {
+      "id": "past-modals-regret",
+      "title": "Past modals of regret and criticism",
+      "rule": "Use should have / shouldn't have + past participle to criticise a past action or express regret, and needn't have + participle for something done that turned out to be unnecessary.",
+      "examples": [
+        "I should have booked earlier; the tickets sold out.",
+        "You shouldn't have shouted at the waiter.",
+        "She needn't have cooked so much food."
+      ],
+      "questions": [
+        {
+          "q": "I ___ studied harder for that exam.",
+          "options": [
+            "should have",
+            "should",
+            "must have",
+            "would have"
+          ],
+          "answer": 0,
+          "explain": "Regret about a past action takes should have + participle."
+        },
+        {
+          "q": "You ___ told her the secret; now everyone knows.",
+          "options": [
+            "shouldn't have",
+            "should have",
+            "needn't",
+            "mustn't have"
+          ],
+          "answer": 0,
+          "explain": "Criticism of a past action takes shouldn't have + participle."
+        },
+        {
+          "q": "He ___ have worried; the flight was delayed anyway.",
+          "options": [
+            "mustn't",
+            "needn't",
+            "shouldn't to",
+            "wouldn't"
+          ],
+          "answer": 1,
+          "explain": "An unnecessary completed action takes needn't have + participle."
+        },
+        {
+          "q": "They ___ arrived by now; the meeting started an hour ago.",
+          "options": [
+            "should have",
+            "should",
+            "must have to",
+            "need have"
+          ],
+          "answer": 0,
+          "explain": "An expectation not met takes should have + participle."
+        },
+        {
+          "q": "You ___ paid extra; delivery was free this month.",
+          "options": [
+            "needn't have",
+            "shouldn't",
+            "must not have",
+            "couldn't have"
+          ],
+          "answer": 0,
+          "explain": "The payment happened but was unnecessary: needn't have."
+        },
+        {
+          "q": "I'm sorry I raised my voice. I ___ done that.",
+          "options": [
+            "shouldn't have",
+            "mustn't have",
+            "couldn't have",
+            "needn't"
+          ],
+          "answer": 0,
+          "explain": "Apologising for a past action takes shouldn't have."
+        },
+        {
+          "q": "She ___ prepared so much; the test was very easy.",
+          "options": [
+            "needn't have",
+            "shouldn't have",
+            "mustn't have",
+            "didn't need"
+          ],
+          "answer": 0,
+          "explain": "The preparation happened but was unnecessary: needn't have + participle."
+        },
+        {
+          "q": "We ___ booked; the hotel was half empty.",
+          "options": [
+            "needn't have",
+            "shouldn't have",
+            "mustn't have",
+            "wouldn't have"
+          ],
+          "answer": 0,
+          "explain": "An unnecessary completed action takes needn't have."
+        }
+      ]
+    },
+    {
+      "id": "prepositions-time-place",
+      "title": "Prepositions of time and place",
+      "rule": "Use at for clock times and points (at 6 p.m., at the station), on for days and dates (on Monday, on 5 May), and in for months, years and enclosed spaces (in May, in the room).",
+      "examples": [
+        "The flight leaves at 6:45 on Friday.",
+        "She was born in 1998 in Tabriz.",
+        "The documents are on the desk in the office."
+      ],
+      "questions": [
+        {
+          "q": "The seminar starts ___ 9 a.m. ___ Saturday.",
+          "options": [
+            "in / on",
+            "at / on",
+            "on / at",
+            "at / in"
+          ],
+          "answer": 1,
+          "explain": "Clock times take at; days take on."
+        },
+        {
+          "q": "He moved to Canada ___ 2019.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "since"
+          ],
+          "answer": 2,
+          "explain": "Years take in."
+        },
+        {
+          "q": "My birthday is ___ 12 June.",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "from"
+          ],
+          "answer": 2,
+          "explain": "Dates take on."
+        },
+        {
+          "q": "She is waiting ___ the bus stop.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "to"
+          ],
+          "answer": 2,
+          "explain": "A specific point like a bus stop takes at."
+        },
+        {
+          "q": "There are papers ___ the drawer.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "to"
+          ],
+          "answer": 2,
+          "explain": "Inside an enclosed space takes in."
+        },
+        {
+          "q": "The conference is ___ October.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "since"
+          ],
+          "answer": 2,
+          "explain": "Months take in."
+        },
+        {
+          "q": "The office is ___ the third floor.",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "to"
+          ],
+          "answer": 2,
+          "explain": "Floors take on."
+        },
+        {
+          "q": "We usually eat lunch ___ noon.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "by"
+          ],
+          "answer": 2,
+          "explain": "The point of time noon takes at."
+        }
+      ]
+    },
+    {
+      "id": "although-despite",
+      "title": "Although, despite and in spite of",
+      "rule": "Although/though/even though introduce clauses with a subject and verb. Despite/in spite of introduce nouns or gerunds, never a full clause with a finite verb.",
+      "examples": [
+        "Although it was raining, we walked to class.",
+        "Despite the rain, we walked to class.",
+        "In spite of feeling tired, she finished the essay."
+      ],
+      "questions": [
+        {
+          "q": "___ the traffic, we arrived on time.",
+          "options": [
+            "Although",
+            "Despite",
+            "Even though",
+            "Because"
+          ],
+          "answer": 1,
+          "explain": "Despite is followed by a noun phrase."
+        },
+        {
+          "q": "___ he was ill, he attended the interview.",
+          "options": [
+            "Despite",
+            "In spite of",
+            "Although",
+            "Because of"
+          ],
+          "answer": 2,
+          "explain": "Although introduces a full clause with a finite verb."
+        },
+        {
+          "q": "She passed the test ___ not having studied much.",
+          "options": [
+            "although",
+            "despite",
+            "even though",
+            "because"
+          ],
+          "answer": 1,
+          "explain": "Despite + gerund phrase is correct; although needs a finite verb."
+        },
+        {
+          "q": "___ the cost, they bought the tickets.",
+          "options": [
+            "Although",
+            "Even though",
+            "In spite of",
+            "Because"
+          ],
+          "answer": 2,
+          "explain": "A noun phrase after the linker takes in spite of."
+        },
+        {
+          "q": "___ it was expensive, the course was worth it.",
+          "options": [
+            "Despite",
+            "In spite of",
+            "Although",
+            "Because of"
+          ],
+          "answer": 2,
+          "explain": "A full clause with a finite verb needs although."
+        },
+        {
+          "q": "He kept working ___ feeling unwell.",
+          "options": [
+            "although",
+            "even though",
+            "despite",
+            "because"
+          ],
+          "answer": 2,
+          "explain": "Despite + gerund is the correct pattern."
+        },
+        {
+          "q": "___ the delay, the parcel arrived intact.",
+          "options": [
+            "Although",
+            "Despite",
+            "Even though",
+            "Whereas"
+          ],
+          "answer": 1,
+          "explain": "A noun phrase takes despite."
+        },
+        {
+          "q": "___ she earns well, she saves little.",
+          "options": [
+            "Despite",
+            "In spite of",
+            "Although",
+            "Due to"
+          ],
+          "answer": 2,
+          "explain": "A full clause takes although."
+        }
+      ]
+    }
+  ]
+}
