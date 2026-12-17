@@ -1,37 +1,41 @@
 import json
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-VOCAB_DIR = ROOT / "site" / "data" / "vocab"
+import pytest
 
-
-def load_shard(letter):
-    return json.loads((VOCAB_DIR / f"{letter}.json").read_text(encoding="utf-8"))["words"]
+_cache = {}
 
 
-def all_words():
-    words = {}
-    for path in sorted(VOCAB_DIR.glob("*.json")):
-        words.update(json.loads(path.read_text(encoding="utf-8"))["words"])
-    return words
+@pytest.fixture(scope="session")
+def vocab_dir(site):
+    return site / "data" / "vocab"
 
 
-def test_shards_exist_for_every_letter():
-    assert VOCAB_DIR.is_dir()
-    letters = {p.stem for p in VOCAB_DIR.glob("*.json")}
+def all_words(vocab_dir):
+    key = str(vocab_dir)
+    if key not in _cache:
+        words = {}
+        for path in sorted(vocab_dir.glob("*.json")):
+            words.update(json.loads(path.read_text(encoding="utf-8"))["words"])
+        _cache[key] = words
+    return _cache[key]
+
+
+def test_shards_exist_for_every_letter(vocab_dir):
+    letters = {p.stem for p in vocab_dir.glob("*.json")}
     assert letters == set("abcdefghijklmnopqrstuvwxyz"), sorted(letters)
 
 
-def test_wordlists_counts_match_sources():
-    lists = json.loads((ROOT / "site/data/wordlists.json").read_text(encoding="utf-8"))
+def test_wordlists_counts_match_sources(site):
+    lists = json.loads((site / "data/wordlists.json").read_text(encoding="utf-8"))
     assert len(lists["ngsl"]) == 2809
     assert len(lists["nawl"]) == 959
     assert all(w == w.lower() for w in lists["ngsl"] + lists["nawl"])
 
 
-def test_every_word_has_pos_with_defined_senses():
-    for letter in "abcdefghijklmnopqrstuvwxyz":
-        for word, data in load_shard(letter).items():
+def test_every_word_has_pos_with_defined_senses(vocab_dir):
+    for path in sorted(vocab_dir.glob("*.json")):
+        letter = path.stem
+        for word, data in json.loads(path.read_text(encoding="utf-8"))["words"].items():
             assert word == word.lower(), word
             assert word[0] == letter, word
             assert data["pos"], word
@@ -43,9 +47,9 @@ def test_every_word_has_pos_with_defined_senses():
                     assert sense["def"].strip(), (word, pos, sense["id"])
 
 
-def test_sense_ids_are_globally_unique():
+def test_sense_ids_are_globally_unique(vocab_dir):
     seen = set()
-    for path in sorted(VOCAB_DIR.glob("*.json")):
+    for path in sorted(vocab_dir.glob("*.json")):
         for data in json.loads(path.read_text(encoding="utf-8"))["words"].values():
             for senses in data["pos"].values():
                 for sense in senses:
@@ -53,8 +57,8 @@ def test_sense_ids_are_globally_unique():
                     seen.add(sense["id"])
 
 
-def test_no_empty_definitions_or_examples():
-    for path in sorted(VOCAB_DIR.glob("*.json")):
+def test_no_empty_definitions_or_examples(vocab_dir):
+    for path in sorted(vocab_dir.glob("*.json")):
         for data in json.loads(path.read_text(encoding="utf-8"))["words"].values():
             for senses in data["pos"].values():
                 for sense in senses:
@@ -64,9 +68,9 @@ def test_no_empty_definitions_or_examples():
                     assert all(s.strip() for s in sense["syn"] + sense["ant"]), sense["id"]
 
 
-def test_synonyms_and_antonyms_are_known_words():
-    known = all_words()
-    for path in sorted(VOCAB_DIR.glob("*.json")):
+def test_synonyms_and_antonyms_are_known_words(vocab_dir):
+    known = all_words(vocab_dir)
+    for path in sorted(vocab_dir.glob("*.json")):
         for data in json.loads(path.read_text(encoding="utf-8"))["words"].values():
             for senses in data["pos"].values():
                 for sense in senses:
@@ -74,8 +78,8 @@ def test_synonyms_and_antonyms_are_known_words():
                         assert word.lower() in known, (sense["id"], word)
 
 
-def test_spot_checks():
-    words = all_words()
+def test_spot_checks(vocab_dir):
+    words = all_words(vocab_dir)
     sustainable = words["sustainable"]
     assert "a" in sustainable["pos"]
     assert sustainable["level"]["nawl"] is True
@@ -87,7 +91,7 @@ def test_spot_checks():
     assert words["sustainable"]["pron"]
 
 
-def test_shard_sizes_are_phone_friendly():
-    sizes = {p.name: p.stat().st_size for p in VOCAB_DIR.glob("*.json")}
+def test_shard_sizes_are_phone_friendly(vocab_dir):
+    sizes = {p.name: p.stat().st_size for p in vocab_dir.glob("*.json")}
     assert sum(sizes.values()) < 60 * 1024 * 1024
     assert max(sizes.values()) < 6 * 1024 * 1024
