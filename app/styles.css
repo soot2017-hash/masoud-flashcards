@@ -128,6 +128,64 @@ p { margin: 0; }
 .guide li { margin-bottom: 0.35rem; }
 .guide a { color: var(--brand); }
 
+#vocab-search, #start-from {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  min-height: 44px;
+}
+
+.card-list, .family-list { list-style: none; margin: 0; padding: 0; }
+.card-list li, .family-list li { padding-bottom: 0.5rem; }
+.family-list li { display: flex; gap: 0.4rem; align-items: center; }
+
+.pos-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 1rem 0 0.25rem;
+}
+.sense { padding: 0.5rem 0; border-bottom: 1px solid var(--muted); }
+.sense:last-child { border-bottom: 0; }
+.sense-def { font-weight: 400; }
+.sense-ex { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 0.35rem; }
+.chips-label { font-size: 0.8rem; color: var(--muted); }
+.chip {
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+  min-height: 32px;
+}
+.chip.make { border-style: dashed; }
+
+.practice .go { margin-inline-end: 0.5rem; }
+.practice input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  min-height: 44px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.actions .go { margin-top: 0; }
+.action-link { text-decoration: none; display: inline-block; direction: ltr; }
+#cloze-sentence { direction: ltr; text-align: left; font-size: 0.95rem; }
+
 .empty-state {
   background: var(--surface);
   border-radius: 16px;

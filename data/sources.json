@@ -2,14 +2,20 @@
   {
     "name": "Open English WordNet 2025",
     "url": "https://en-word.net/downloads",
-    "use": "تعریف واژه‌ها، مترادف‌ها و متضادهای هر معنا",
+    "use": "تعریف واژه‌ها، مترادف‌ها و متضادهای هر معنا، خانواده‌ی واژه",
     "licence": "CC BY 4.0"
   },
   {
-    "name": "NGSL 1.2 and NAWL 1.2",
-    "url": "https://www.newgeneralservicelist.com/",
-    "use": "سطح بسامد واژه‌های عمومی و آکادمیک",
-    "licence": "CC BY-SA 4.0"
+    "name": "NGSL 1.2",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL_12_lemmatized_for_teaching.csv",
+    "use": "سطح بسامد واژه‌های عمومی (۲۸۰۹ واژه)",
+    "licence": "Creative Commons (واریانت دقیق نیازمند تأیید انسانی)"
+  },
+  {
+    "name": "NAWL 1.2",
+    "url": "https://www.newgeneralservicelist.com/s/NAWL_12_lemmatized_for_teaching.csv",
+    "use": "سطح واژگان آکادمیک (۹۵۹ واژه)",
+    "licence": "Creative Commons (واریانت دقیق نیازمند تأیید انسانی)"
   },
   {
     "name": "Tatoeba",

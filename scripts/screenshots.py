@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
-def capture(site_dir, out_dir):
+def capture(site_dir, out_dir, label):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     import http.server
@@ -20,7 +20,7 @@ def capture(site_dir, out_dir):
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for scheme, name in [("light", "phase1-light"), ("dark", "phase1-dark")]:
+        for scheme, name in [("light", label + "-light"), ("dark", label + "-dark")]:
             context = browser.new_context(
                 viewport={"width": 390, "height": 844},
                 device_scale_factor=2,
@@ -29,8 +29,10 @@ def capture(site_dir, out_dir):
                 color_scheme=scheme,
             )
             page = context.new_page()
-            page.goto(url)
+            page.goto(url + "#/vocab/dog")
             page.wait_for_load_state("networkidle")
+            page.locator("#reveal-btn").click()
+            page.wait_for_timeout(300)
             page.screenshot(path=str(out_dir / f"{name}.png"))
             context.close()
         browser.close()
@@ -39,4 +41,4 @@ def capture(site_dir, out_dir):
 
 
 if __name__ == "__main__":
-    capture(sys.argv[1], sys.argv[2])
+    capture(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "phase")

@@ -34,11 +34,64 @@
   </section>
 
   <section id="screen-vocab" class="screen" hidden>
-    <div class="empty-state">
-      <p class="empty-title">هنوز کارتی اضافه نشده است</p>
-      <p class="muted">افزودن دستی واژه‌ها و افعال عبارتی، و کارت‌های WordNet در فاز ۲ فعال می‌شود.</p>
+    <div id="vocab-home">
+      <input id="vocab-search" type="search" inputmode="search" autocomplete="off"
+             placeholder="جستجوی واژه در WordNet">
+      <input id="start-from" type="search" inputmode="search" autocomplete="off"
+             placeholder="شروع از واژه‌ای مشخص">
+      <div id="cards-empty" class="empty-state">
+        <p class="empty-title">هنوز کارتی اضافه نشده است</p>
+        <p class="muted">واژه‌ای را جستجو کنید و «افزودن به کارت‌ها» را بزنید. کارت‌ها بر اساس روز اضافه‌شدن مرتب می‌شوند.</p>
+      </div>
+      <ul class="path" id="days-list"></ul>
+      <div id="day-cards" hidden>
+        <button class="go" id="day-back" type="button">بازگشت به روزها</button>
+        <h2 id="day-title"></h2>
+        <ul class="card-list" id="day-list"></ul>
+      </div>
     </div>
-    <button class="go" id="add-word" type="button">افزودن واژه</button>
+    <div id="vocab-card" hidden>
+      <div id="card-loading" class="empty-state" hidden>
+        <p class="empty-title">در حال بارگذاری داده‌ی واژگان…</p>
+      </div>
+      <div id="card-missing" class="empty-state" hidden>
+        <p class="empty-title">این واژه در WordNet یافت نشد</p>
+        <p class="muted">می‌توانید آن را به‌صورت دستی اضافه کنید.</p>
+        <button class="go" id="manual-add" type="button">افزودن دستی</button>
+      </div>
+      <div class="word" id="word-card" hidden>
+        <h3 id="card-word"></h3>
+        <p class="muted" id="card-pron"></p>
+        <button class="go" id="reveal-btn" type="button">نمایش معنا</button>
+        <div id="card-senses" hidden></div>
+        <div class="practice">
+          <button class="go" id="spell-btn" type="button">تمرین املا</button>
+          <div id="spell-box" hidden>
+            <input id="spell-input" type="text" autocomplete="off" autocapitalize="none"
+                   spellcheck="false" placeholder="واژه را تایپ کنید">
+            <p id="spell-result" class="muted"></p>
+          </div>
+          <button class="go" id="cloze-btn" type="button">جاخالی</button>
+          <div id="cloze-box" hidden>
+            <p id="cloze-sentence" dir="ltr"></p>
+            <input id="cloze-input" type="text" autocomplete="off" autocapitalize="none"
+                   spellcheck="false" placeholder="جای خالی">
+            <p id="cloze-result" class="muted"></p>
+          </div>
+          <div class="actions">
+            <button class="go" id="add-card-btn" type="button">افزودن به کارت‌ها</button>
+            <button class="go" id="edit-note-btn" type="button" hidden>ویرایش یادداشت</button>
+            <a class="go action-link" id="translate-link" target="_blank" rel="noopener">Google Translate</a>
+          </div>
+          <p class="muted" id="card-note" hidden></p>
+          <p class="muted" id="card-meta"></p>
+          <div id="family-box" hidden>
+            <h2>خانواده‌ی واژه</h2>
+            <ul class="family-list" id="family-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="screen-skills" class="screen" hidden>

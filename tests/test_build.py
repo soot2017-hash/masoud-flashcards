@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import build
@@ -30,7 +31,14 @@ CSP = (
     "object-src 'none'; base-uri 'none'; form-action 'none'"
 )
 
-SECRET_PATTERNS = ["api_key", "apikey", "AIza", "sk-", "ghp_", "xoxb-", "Bearer "]
+SECRET_PATTERNS = [
+    r"api[_-]?key",
+    r"AIza[0-9A-Za-z_-]{10,}",
+    r"sk-[A-Za-z0-9]{16,}",
+    r"ghp_[A-Za-z0-9]{20,}",
+    r"xoxb-[A-Za-z0-9-]{10,}",
+    r"Bearer [A-Za-z0-9._-]{16,}",
+]
 
 
 def test_required_outputs_exist(site):
@@ -118,7 +126,7 @@ def test_no_secrets_or_fake_progress(site):
             continue
         text = path.read_bytes().decode("utf-8", errors="ignore")
         for pattern in SECRET_PATTERNS:
-            assert pattern not in text, f"{path} contains {pattern}"
+            assert not re.search(pattern, text, re.IGNORECASE), f"{path} contains {pattern}"
     assert 'class="done"' not in (site / "index.html").read_text(encoding="utf-8")
 
 

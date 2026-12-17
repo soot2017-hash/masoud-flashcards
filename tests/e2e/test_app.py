@@ -7,7 +7,7 @@ def test_shell_loads_rtl_and_navigates(site_url, page):
     expect(page.locator("#screen-title")).to_have_text("مسیر امروز")
     page.locator("nav button", has_text="واژگان").click()
     expect(page.locator("#screen-title")).to_have_text("واژگان")
-    expect(page.locator("#screen-vocab .empty-state")).to_be_visible()
+    expect(page.locator("#cards-empty")).to_be_visible()
     page.locator("nav button", has_text="پیشرفت").click()
     page.locator("[data-nav='#/sources']").click()
     expect(page.locator("#screen-title")).to_have_text("منابع")
