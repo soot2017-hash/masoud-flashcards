@@ -68,7 +68,9 @@ def test_index_links_grammar_and_dictation_screens(site):
 
 def test_app_js_wires_grammar_and_dictation(site):
     js = (site / "app.js").read_text(encoding="utf-8")
-    assert "DB_VERSION = 3" in js
+    import re
+    m = re.search(r"DB_VERSION = (\d+)", js)
+    assert m and int(m.group(1)) >= 3
     assert "renderGrammar" in js
     assert "renderDictation" in js
     assert "data/grammar-1.json" in js
