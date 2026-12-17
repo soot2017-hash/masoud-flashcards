@@ -1,0 +1,137 @@
+{
+  "review": "needs human review",
+  "task2": [
+    {
+      "id": "t2-remote-work",
+      "type": "opinion",
+      "prompt": "Working from home has become common in many industries. Some people believe it makes employees more productive, while others argue that offices are essential for teamwork. To what extent do you agree that remote work benefits both workers and companies? Give reasons and examples from your own experience.",
+      "minWords": 250
+    },
+    {
+      "id": "t2-free-university",
+      "type": "discussion",
+      "prompt": "Some governments want to make university education free for all citizens. Others think students should pay, because a degree raises their future income. Discuss both views and give your own opinion.",
+      "minWords": 250
+    },
+    {
+      "id": "t2-plastic-ban",
+      "type": "opinion",
+      "prompt": "Plastic bags and single-use packaging are being banned in a growing number of countries. Do the advantages of such bans outweigh the disadvantages? Support your answer with reasons and examples.",
+      "minWords": 250
+    },
+    {
+      "id": "t2-screen-time",
+      "type": "problem-solution",
+      "prompt": "Children in many countries spend more hours in front of screens than outdoors. What problems does this cause, and what steps can parents and schools take to solve them?",
+      "minWords": 250
+    },
+    {
+      "id": "t2-public-transport",
+      "type": "opinion",
+      "prompt": "The best way to reduce traffic congestion in large cities is to make public transport completely free. Do you agree or disagree? Give reasons and relevant examples.",
+      "minWords": 250
+    },
+    {
+      "id": "t2-age-retirement",
+      "type": "discussion",
+      "prompt": "Some countries are raising the retirement age because people live longer. Others believe older workers should retire early to create jobs for the young. Discuss both sides and state which policy you prefer.",
+      "minWords": 250
+    },
+    {
+      "id": "t2-online-shopping",
+      "type": "advantage-disadvantage",
+      "prompt": "Online shopping is replacing visits to physical shops in many societies. What are the main advantages and disadvantages of this change for consumers and for city life?",
+      "minWords": 250
+    },
+    {
+      "id": "t2-language-loss",
+      "type": "opinion",
+      "prompt": "As global languages such as English spread, smaller local languages are disappearing. Some say governments should spend money protecting them; others say this money is better spent elsewhere. What is your opinion?",
+      "minWords": 250
+    },
+    {
+      "id": "t2-homework",
+      "type": "discussion",
+      "prompt": "Teachers in some schools have stopped giving homework to younger children. Supporters say children need free time; critics say homework builds discipline. Discuss both views and give your opinion.",
+      "minWords": 250
+    },
+    {
+      "id": "t2-city-living",
+      "type": "advantage-disadvantage",
+      "prompt": "More and more people are moving from villages to large cities. What problems does rapid urban growth create, and what can governments do to make city life better for everyone?",
+      "minWords": 250
+    }
+  ],
+  "task1_academic": [
+    {
+      "id": "t1a-library-visits",
+      "type": "line-chart",
+      "prompt": "The line chart below shows monthly visits to a city library between 2015 and 2020. Visits started at 40,000 in January 2015, rose steadily to 65,000 by mid-2017, then fell sharply to 30,000 by the end of 2018, and recovered slowly to 45,000 in 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "minWords": 150
+    },
+    {
+      "id": "t1a-energy-mix",
+      "type": "pie-charts",
+      "prompt": "The two pie charts show how a country produced its electricity in 2000 and 2020. In 2000, coal supplied 60%, gas 25% and renewables 15%. By 2020, coal had fallen to 30%, gas stayed at 25%, and renewables grew to 45%. Summarise the information by selecting and reporting the main features.",
+      "minWords": 150
+    },
+    {
+      "id": "t1a-study-abroad",
+      "type": "bar-chart",
+      "prompt": "The bar chart shows the number of students from one country studying abroad in 2010, 2015 and 2020, by destination. The USA received 8,000 students in 2010, 9,500 in 2015 and 7,000 in 2020. Australia received 3,000, 5,000 and 8,000 respectively. Germany received 1,000, 2,500 and 6,000. Summarise the information and make comparisons where relevant.",
+      "minWords": 150
+    },
+    {
+      "id": "t1a-phone-features",
+      "type": "table",
+      "prompt": "The table shows the percentage of phone owners in a city who used five phone features in 2010 and 2025. Calls: 95% then 92%. Text messages: 80% then 55%. Email: 35% then 48%. Mobile banking: 5% then 71%. Video calls: 2% then 66%. Summarise the information by selecting and reporting the main features.",
+      "minWords": 150
+    },
+    {
+      "id": "t1a-recycling-rates",
+      "type": "process",
+      "prompt": "The diagram describes how household glass is recycled. Bottles are collected from homes, taken to a sorting centre, separated by colour, washed and crushed, melted in a furnace at high temperature, and moulded into new bottles, which are distributed to shops. Summarise the process by selecting and reporting the main features.",
+      "minWords": 150
+    },
+    {
+      "id": "t1a-cinema-attendance",
+      "type": "line-chart",
+      "prompt": "The graph shows cinema attendance in a country across four age groups between 2000 and 2024. Attendance among under-25s fell from 70% to 45%; among 25-49s it rose from 30% to 55%; among over-50s it stayed between 15% and 20%. Summarise the information by selecting and reporting the main features.",
+      "minWords": 150
+    }
+  ],
+  "task1_general": [
+    {
+      "id": "t1g-job-leave",
+      "type": "letter",
+      "prompt": "You have decided to leave your current job. Write a letter to your manager. In your letter: explain why you are leaving, describe what you have enjoyed about working there, and say how you plan to hand over your responsibilities. Begin your letter as follows: Dear Ms ...",
+      "minWords": 150
+    },
+    {
+      "id": "t1g-lost-bag",
+      "type": "letter",
+      "prompt": "You lost a bag on a train last weekend. Write a letter to the railway company's lost property office. In your letter: describe the bag and its contents, explain where and when you lost it, and say what you would like the company to do. Begin your letter as follows: Dear Sir or Madam,",
+      "minWords": 150
+    },
+    {
+      "id": "t1g-invite-friend",
+      "type": "letter",
+      "prompt": "A friend from another country is coming to stay with you for a week. Write a letter to this friend. In your letter: suggest what you could do together, describe the weather at that time of year, and give advice about what to pack. Begin your letter as follows: Dear ...",
+      "minWords": 150
+    },
+    {
+      "id": "t1g-noisy-neighbour",
+      "type": "letter",
+      "prompt": "Your neighbour plays loud music late at night. Write a letter to them. In your letter: describe the problem, explain how it affects you, and suggest a practical solution in a friendly tone. Begin your letter as follows: Dear ...",
+      "minWords": 150
+    }
+  ],
+  "checklist": [
+    "موقعیت یا پاسخ من در مقدمه روشن است",
+    "متن حداقل چهار بند دارد و هر بند یک ایده اصلی دارد",
+    "از حروف ربط و پیوند (however, moreover, for example) استفاده کرده‌ام",
+    "هر ادعا با مثال یا دلیل پشتیبانی شده است",
+    "مقدمه و نتیجه‌گیری به هم مرتبط‌اند",
+    "غلط‌های املایی و نشانه‌گذاری را یک بار مرور کرده‌ام"
+  ]
+}

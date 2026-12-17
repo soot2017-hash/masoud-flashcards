@@ -1,0 +1,209 @@
+{
+  "review": "needs human review",
+  "part1": [
+    {
+      "id": "p1-home",
+      "topic": "Home and hometown",
+      "questions": [
+        "Where are you from, and do you still live there?",
+        "What do you like most about the place where you live now?",
+        "Is there anything you would change about your home if you could?",
+        "Do you prefer living in a city or in a smaller town? Why?"
+      ]
+    },
+    {
+      "id": "p1-work-study",
+      "topic": "Work or studies",
+      "questions": [
+        "Do you work, or are you a student?",
+        "What do you find most interesting about your work or studies?",
+        "Is there anything you find difficult about it?",
+        "What would you like to do in the future?"
+      ]
+    },
+    {
+      "id": "p1-free-time",
+      "topic": "Free time",
+      "questions": [
+        "What do you usually do in the evenings?",
+        "Do you prefer spending free time alone or with friends? Why?",
+        "Is there a hobby you would like to start?",
+        "How do people in your country usually spend weekends?"
+      ]
+    },
+    {
+      "id": "p1-food",
+      "topic": "Food and cooking",
+      "questions": [
+        "What is a typical meal in your country?",
+        "Do you enjoy cooking, or do you prefer eating out?",
+        "Have your eating habits changed in the last few years?",
+        "Do you think food from your country is healthy? Why or why not?"
+      ]
+    },
+    {
+      "id": "p1-weather",
+      "topic": "Weather",
+      "questions": [
+        "What is the weather usually like in your city?",
+        "Which season do you like best? Why?",
+        "Does the weather affect your mood or your plans?",
+        "Have you ever experienced extreme weather?"
+      ]
+    },
+    {
+      "id": "p1-phones",
+      "topic": "Phones and technology",
+      "questions": [
+        "How often do you use your phone during the day?",
+        "What do you use it for most?",
+        "Is there any technology you find difficult to use?",
+        "Do you think people rely too much on their phones?"
+      ]
+    }
+  ],
+  "part2": [
+    {
+      "id": "p2-person",
+      "title": "Describe a person who has influenced you.",
+      "bullets": [
+        "who this person is",
+        "how you know them",
+        "what they have done that influenced you",
+        "and explain why this influence was important"
+      ]
+    },
+    {
+      "id": "p2-place",
+      "title": "Describe a place you like to visit to relax.",
+      "bullets": [
+        "where it is",
+        "how often you go there",
+        "what you do there",
+        "and explain why it helps you relax"
+      ]
+    },
+    {
+      "id": "p2-object",
+      "title": "Describe a useful object that you own.",
+      "bullets": [
+        "what it is and what it looks like",
+        "how you got it",
+        "how you use it",
+        "and explain why it is useful to you"
+      ]
+    },
+    {
+      "id": "p2-event",
+      "title": "Describe a celebration you remember well.",
+      "bullets": [
+        "what you were celebrating",
+        "where and when it happened",
+        "who was there",
+        "and explain why you remember it so clearly"
+      ]
+    },
+    {
+      "id": "p2-skill",
+      "title": "Describe a skill you would like to learn.",
+      "bullets": [
+        "what the skill is",
+        "why you want to learn it",
+        "how you plan to learn it",
+        "and explain how it might change your life"
+      ]
+    },
+    {
+      "id": "p2-book",
+      "title": "Describe a book or article that impressed you.",
+      "bullets": [
+        "what it was about",
+        "when you read it",
+        "what you learned from it",
+        "and explain why it impressed you"
+      ]
+    },
+    {
+      "id": "p2-journey",
+      "title": "Describe a journey you did not enjoy.",
+      "bullets": [
+        "where you were going",
+        "how you travelled",
+        "what went wrong",
+        "and explain how you felt about it"
+      ]
+    },
+    {
+      "id": "p2-help",
+      "title": "Describe a time when you helped someone.",
+      "bullets": [
+        "who you helped",
+        "what the problem was",
+        "how you helped",
+        "and explain how the person reacted"
+      ]
+    }
+  ],
+  "part3": [
+    {
+      "id": "p3-media",
+      "topic": "News and media",
+      "questions": [
+        "Where do most people in your country get their news now?",
+        "Do you think online news is more reliable than printed newspapers? Why?",
+        "How might artificial intelligence change the news we read?",
+        "Should governments be able to control what is published online?"
+      ]
+    },
+    {
+      "id": "p3-education",
+      "topic": "Education",
+      "questions": [
+        "Do you think exams are the best way to measure learning?",
+        "How is studying today different from thirty years ago?",
+        "Should universities be free for everyone? Why or why not?",
+        "What skills will students need most in the future?"
+      ]
+    },
+    {
+      "id": "p3-environment",
+      "topic": "Environment",
+      "questions": [
+        "Who is more responsible for pollution: governments, companies or individuals?",
+        "Do you think small daily actions really help the environment?",
+        "Should polluting products cost more than they do now?",
+        "How can cities become more environmentally friendly?"
+      ]
+    },
+    {
+      "id": "p3-technology",
+      "topic": "Technology and daily life",
+      "questions": [
+        "Has technology made people more or less patient, in your opinion?",
+        "Which jobs could disappear because of automation?",
+        "Should children be taught programming at school?",
+        "Do you think people trust technology too much?"
+      ]
+    },
+    {
+      "id": "p3-cities",
+      "topic": "Cities and transport",
+      "questions": [
+        "Why do so many people want to live in big cities?",
+        "Should cities limit the use of private cars?",
+        "How could public transport be improved where you live?",
+        "Do you think cities will become bigger or smaller in the future?"
+      ]
+    },
+    {
+      "id": "p3-culture",
+      "topic": "Culture and traditions",
+      "questions": [
+        "Why do some traditional customs disappear?",
+        "Should schools teach local traditions to children?",
+        "How does tourism change local cultures?",
+        "Is it possible to keep traditions while modernising? How?"
+      ]
+    }
+  ]
+}
