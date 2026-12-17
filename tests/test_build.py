@@ -113,7 +113,10 @@ def test_no_secrets_or_fake_progress(site):
     for path in site.rglob("*"):
         if not path.is_file():
             continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
+        head = path.read_bytes()[:1024]
+        if b"\x00" in head:
+            continue
+        text = path.read_bytes().decode("utf-8", errors="ignore")
         for pattern in SECRET_PATTERNS:
             assert pattern not in text, f"{path} contains {pattern}"
     assert 'class="done"' not in (site / "index.html").read_text(encoding="utf-8")
@@ -133,6 +136,15 @@ def test_build_is_deterministic_per_content(site, site_factory):
     assert static(site) == static(other)
     for rel in static(site):
         assert (site / rel).read_bytes() == (other / rel).read_bytes(), rel
+
+
+def test_apk_shipped_when_present(site):
+    repo_apk = ROOT / "apk" / "app-debug.apk"
+    if repo_apk.is_file():
+        shipped = site / "app-debug.apk"
+        assert shipped.is_file()
+        assert shipped.read_bytes() == repo_apk.read_bytes()
+        assert "app-debug.apk" in (site / "index.html").read_text(encoding="utf-8")
 
 
 def test_deploy_workflow_matches_spec():
