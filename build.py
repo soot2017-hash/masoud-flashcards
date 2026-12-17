@@ -128,6 +128,11 @@ def build(out_dir=DEFAULT_OUT):
 
     vocab_stats = write_vocabulary(out_dir, *build_vocabulary())
 
+    grammar_path = DATA_DIR / "grammar-1.json"
+    (out_dir / "data" / "grammar-1.json").write_text(
+        grammar_path.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+
     (out_dir / "icons").mkdir(parents=True, exist_ok=True)
     (out_dir / "icons" / "icon-192.png").write_bytes(make_icon(192))
     (out_dir / "icons" / "icon-512.png").write_bytes(make_icon(512))

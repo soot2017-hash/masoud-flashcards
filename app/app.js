@@ -1,10 +1,12 @@
 "use strict";
 
-const SCREENS = ["today", "vocab", "skills", "progress", "sources", "settings"];
-const NAV_ROOTS = ["today", "vocab", "skills", "progress"];
+const SCREENS = ["today", "vocab", "grammar", "dictation", "skills", "progress", "sources", "settings"];
+const NAV_ROOTS = ["today", "vocab", "grammar", "dictation", "skills", "progress"];
 const TITLES = {
   today: "مسیر امروز",
   vocab: "واژگان",
+  grammar: "گرامر",
+  dictation: "شنیدن و دیکته",
   skills: "مهارت‌ها",
   progress: "پیشرفت",
   sources: "منابع",
@@ -12,13 +14,16 @@ const TITLES = {
 };
 
 const DB_NAME = "ielts-coach";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const MIGRATIONS = {
   1: (db) => {
     if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
   },
   2: (db) => {
     if (!db.objectStoreNames.contains("cards")) db.createObjectStore("cards", { keyPath: "word" });
+  },
+  3: (db) => {
+    if (!db.objectStoreNames.contains("mistakes")) db.createObjectStore("mistakes", { keyPath: "id" });
   },
 };
 const BACKUP_INTERVAL_DAYS = 7;
@@ -104,6 +109,52 @@ function getAllCards() {
   return storeRequest(cardsStore("readonly"), "getAll");
 }
 
+function mistakesStore(mode) {
+  if (!db || !db.objectStoreNames.contains("mistakes")) return null;
+  return db.transaction("mistakes", mode).objectStore("mistakes");
+}
+
+function getAllMistakes() {
+  return storeRequest(mistakesStore("readonly"), "getAll");
+}
+
+function putMistake(record) {
+  return new Promise((resolve) => {
+    const store = mistakesStore("readwrite");
+    if (!store) return resolve(false);
+    store.put(record);
+    store.transaction.oncomplete = () => resolve(true);
+    store.transaction.onerror = () => resolve(false);
+  });
+}
+
+function deleteMistake(id) {
+  return new Promise((resolve) => {
+    const store = mistakesStore("readwrite");
+    if (!store) return resolve(false);
+    store.delete(id);
+    store.transaction.oncomplete = () => resolve(true);
+    store.transaction.onerror = () => resolve(false);
+  });
+}
+
+async function recordMistakeResult(id, correct, payload) {
+  const today = localDay();
+  if (!correct) {
+    const existing = ((await getAllMistakes()) || []).find((m) => m.id === id);
+    await putMistake(Object.assign({}, existing, payload, { id: id, okStreak: 0, lastOkDay: null }));
+    return;
+  }
+  const record = ((await getAllMistakes()) || []).find((m) => m.id === id);
+  if (!record) return;
+  if (record.lastOkDay !== today) {
+    record.okStreak += 1;
+    record.lastOkDay = today;
+  }
+  if (record.okStreak >= 2) await deleteMistake(id);
+  else await putMistake(record);
+}
+
 function localDay(date) {
   const d = date || new Date();
   const month = String(d.getMonth() + 1).padStart(2, "0");
@@ -156,6 +207,8 @@ function render() {
   document.getElementById("screen-title").textContent = TITLES[route.screen];
   const subScreens = ["sources", "settings"];
   if (route.screen === "vocab" && route.arg) subScreens.push("vocab");
+  if (route.screen === "grammar" && route.arg) subScreens.push("grammar");
+  if (route.screen === "dictation" && route.arg) subScreens.push("dictation");
   document.getElementById("back").hidden = !subScreens.includes(route.screen);
   for (const btn of document.querySelectorAll("nav button")) {
     const target = btn.dataset.nav.replace("#/", "");
@@ -163,6 +216,8 @@ function render() {
     else btn.removeAttribute("aria-current");
   }
   if (route.screen === "vocab") renderVocab(route.arg);
+  if (route.screen === "grammar") renderGrammar(route.arg);
+  if (route.screen === "dictation") renderDictation(route.arg);
 }
 
 function navigate(hash) {
@@ -256,6 +311,175 @@ async function showDay(day) {
   }
 }
 
+const grammarCache = { topics: null };
+
+async function loadGrammarTopics() {
+  if (grammarCache.topics) return grammarCache.topics;
+  const res = await fetch("./data/grammar-1.json");
+  if (!res.ok) throw new Error("grammar data missing");
+  const data = await res.json();
+  grammarCache.topics = data.topics;
+  return data.topics;
+}
+
+function shuffledOrder(n) {
+  const order = [];
+  for (let i = 0; i < n; i++) order.push(i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return order;
+}
+
+let quizState = null;
+
+function renderGrammar(arg) {
+  const home = document.getElementById("grammar-home");
+  const quizView = document.getElementById("grammar-quiz");
+  if (!arg) {
+    home.hidden = false;
+    quizView.hidden = true;
+    quizState = null;
+    refreshGrammarHome();
+    return;
+  }
+  if (arg === "review") {
+    home.hidden = true;
+    quizView.hidden = false;
+    startReviewQuiz();
+    return;
+  }
+  home.hidden = true;
+  quizView.hidden = false;
+  startTopicQuiz(arg);
+}
+
+async function refreshGrammarHome() {
+  const list = document.getElementById("grammar-topics");
+  list.textContent = "";
+  let topics = [];
+  try {
+    topics = await loadGrammarTopics();
+  } catch {
+    const li = el("li");
+    li.append(el("p", "empty-title", "بارگذاری داده‌ی گرامر ناموفق بود"));
+    list.append(li);
+    return;
+  }
+  for (const topic of topics) {
+    const li = document.createElement("li");
+    li.style.setProperty("--c", "var(--grammar)");
+    const btn = document.createElement("button");
+    btn.className = "task";
+    btn.append(el("b", null, topic.title), el("span", "muted", topic.questions.length + " سؤال"));
+    btn.addEventListener("click", () => navigate("#/grammar/" + topic.id));
+    li.append(btn);
+    list.append(li);
+  }
+  const mistakes = ((await getAllMistakes()) || []).filter((m) => m.kind === "grammar");
+  const count = document.getElementById("grammar-review-count");
+  count.textContent = mistakes.length
+    ? mistakes.length + " سؤال برای مرور"
+    : "هنوز اشتباهی ثبت نشده";
+}
+
+function showQuizStep() {
+  const state = quizState;
+  const item = state.items[state.index];
+  if (!item) {
+    finishQuiz();
+    return;
+  }
+  document.getElementById("quiz-title").textContent = state.title;
+  document.getElementById("quiz-progress").textContent =
+    "سؤال " + (state.index + 1) + " از " + state.items.length + " — درست: " + state.score;
+  document.getElementById("quiz-question").textContent = item.q;
+  const options = document.getElementById("quiz-options");
+  options.textContent = "";
+  document.getElementById("quiz-feedback").textContent = "";
+  for (const i of shuffledOrder(item.options.length)) {
+    const btn = el("button", "option", item.options[i]);
+    btn.type = "button";
+    btn.addEventListener("click", () => handleQuizAnswer(i, btn));
+    options.append(btn);
+  }
+}
+
+function handleQuizAnswer(choice, chosen) {
+  const state = quizState;
+  const item = state.items[state.index];
+  const correct = choice === item.answer;
+  for (const btn of document.querySelectorAll("#quiz-options .option")) {
+    btn.disabled = true;
+    if (btn.textContent === item.options[item.answer]) btn.classList.add("correct");
+  }
+  if (!correct) chosen.classList.add("wrong");
+  const feedback = document.getElementById("quiz-feedback");
+  feedback.textContent = (correct ? "درست ✓ — " : "نادرست ✗ — ") + item.explain;
+  if (correct) state.score += 1;
+  recordMistakeResult(item.key, correct, {
+    kind: "grammar",
+    question: item,
+    topicId: state.topicId,
+    title: state.title,
+  });
+  state.index += 1;
+  setTimeout(showQuizStep, 350);
+}
+
+async function startTopicQuiz(topicId) {
+  let topic = null;
+  try {
+    topic = (await loadGrammarTopics()).find((t) => t.id === topicId) || null;
+  } catch {
+    topic = null;
+  }
+  if (!topic) {
+    navigate("#/grammar");
+    return;
+  }
+  const items = topic.questions.map((q, i) => Object.assign({}, q, { key: topic.id + ":" + i }));
+  quizState = { kind: "topic", title: topic.title, topicId: topic.id, items: items, index: 0, score: 0 };
+  document.getElementById("quiz-rule").textContent = topic.rule;
+  const examples = document.getElementById("quiz-examples");
+  examples.textContent = "";
+  for (const example of topic.examples) examples.append(el("p", "sense-ex", example));
+  document.getElementById("quiz-result").hidden = true;
+  showQuizStep();
+}
+
+async function startReviewQuiz() {
+  const mistakes = ((await getAllMistakes()) || []).filter((m) => m.kind === "grammar");
+  if (!mistakes.length) {
+    navigate("#/grammar");
+    return;
+  }
+  const items = mistakes.map((m) => Object.assign({}, m.question, { key: m.id }));
+  quizState = { kind: "review", title: "مرور اشتباه‌ها", topicId: null, items: items, index: 0, score: 0 };
+  document.getElementById("quiz-rule").textContent =
+    "سؤال‌هایی که اشتباه زده‌اید. دو پاسخ درست در دو روز متفاوت آن‌ها را از فهرست خارج می‌کند.";
+  document.getElementById("quiz-examples").textContent = "";
+  document.getElementById("quiz-result").hidden = true;
+  showQuizStep();
+}
+
+function finishQuiz() {
+  const state = quizState;
+  document.getElementById("quiz-question").textContent = "";
+  document.getElementById("quiz-options").textContent = "";
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("quiz-progress").textContent = "";
+  document.getElementById("quiz-result").hidden = false;
+  document.getElementById("quiz-score").textContent =
+    "نتیجه: " + state.score + " از " + state.items.length;
+  document.getElementById("quiz-score-note").textContent =
+    state.score === state.items.length ? "عالی! همه درست بود." : "اشتباه‌ها برای مرور ذخیره شدند.";
+  if (state.kind === "review") refreshGrammarHome();
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -283,6 +507,143 @@ function chipRow(labelText, items, makeCard) {
 }
 
 let cardOpenState = null;
+
+const DICTATION_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+const DICTATION_NAMES = [
+  "Sophia", "Alexander", "Charlotte", "Mohammad", "Zahra", "Katherine",
+  "Nathaniel", "Yasamin", "Christopher", "Elizabeth", "Dariush", "Penelope",
+];
+const DICTATION_SENTENCES = [
+  "The library closes at nine on weekdays.",
+  "She has been studying for the exam since March.",
+  "The meeting was postponed until Thursday morning.",
+  "He takes the train to work every day.",
+  "Our flight leaves at half past six.",
+  "They are renovating the old university building.",
+  "I would like to confirm my appointment for Friday.",
+  "The results will be announced next week.",
+  "Students must submit their essays before midnight.",
+  "The museum is closed on public holidays.",
+  "We are looking forward to hearing from you.",
+  "This course covers both listening and speaking.",
+];
+
+let dictationState = null;
+
+function renderDictation(arg) {
+  const home = document.getElementById("dictation-home");
+  const drill = document.getElementById("dictation-drill");
+  if (!arg) {
+    home.hidden = false;
+    drill.hidden = true;
+    dictationState = null;
+    return;
+  }
+  home.hidden = true;
+  drill.hidden = false;
+  startDictationDrill(arg);
+}
+
+function speechAvailable() {
+  return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+}
+
+function speakDictation(text, rate) {
+  if (!speechAvailable()) return false;
+  const utterance = new window.SpeechSynthesisUtterance(text);
+  utterance.lang = "en-GB";
+  utterance.rate = rate;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+  return true;
+}
+
+function pickRandom(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function makeDictationItem(kind) {
+  if (kind === "numbers") {
+    const n = Math.floor(Math.random() * 10000);
+    return { text: String(n), hint: "عدد را با رقم بنویسید", key: "dictation:numbers" };
+  }
+  if (kind === "dates") {
+    const day = 1 + Math.floor(Math.random() * 28);
+    const year = 1900 + Math.floor(Math.random() * 130);
+    const text = day + " " + pickRandom(DICTATION_MONTHS) + " " + year;
+    return { text: text, hint: "تاریخ را به شکل 12 March 1998 بنویسید", key: "dictation:dates" };
+  }
+  if (kind === "names") {
+    const name = pickRandom(DICTATION_NAMES);
+    return { text: name, hint: "نام را حرف‌به‌حرف می‌شنوید", spell: true, key: "dictation:name:" + name };
+  }
+  const sentence = pickRandom(DICTATION_SENTENCES);
+  return { text: sentence, hint: "جمله را کامل بنویسید", key: "dictation:sentence:" + sentence };
+}
+
+function startDictationDrill(kind) {
+  dictationState = { kind: kind, item: null, revealed: false, checked: false };
+  nextDictationItem();
+}
+
+function nextDictationItem() {
+  const state = dictationState;
+  if (!state) return;
+  state.item = makeDictationItem(state.kind);
+  state.revealed = false;
+  state.checked = false;
+  window.__dictationItem = state.item.text;
+  document.getElementById("dictation-input").value = "";
+  document.getElementById("dictation-diff").textContent = "";
+  document.getElementById("dictation-check").disabled = false;
+  const suffix = speechAvailable() ? "" : " — مرورگر شما پخش صدا ندارد؛ پس از اولین تلاش، متن نمایش داده می‌شود.";
+  document.getElementById("dictation-hint").textContent = state.item.hint + suffix;
+}
+
+function playDictation() {
+  const state = dictationState;
+  if (!state || !state.item) return;
+  const rate = parseFloat(document.getElementById("dictation-rate").value) || 0.9;
+  const spoken = speakDictation(state.item.spell ? state.item.text.split("").join(", ") : state.item.text, rate);
+  if (!spoken && !state.revealed) {
+    state.revealed = true;
+    document.getElementById("dictation-hint").textContent = "حالت بدون صدا — متن: " + state.item.text;
+  }
+}
+
+function checkDictation() {
+  const state = dictationState;
+  if (!state || !state.item || state.checked) return;
+  const guess = document.getElementById("dictation-input").value.trim();
+  if (!guess) return;
+  state.checked = true;
+  const target = state.item.text.toLowerCase();
+  const typed = guess.toLowerCase();
+  const correct = typed === target;
+  const diff = document.getElementById("dictation-diff");
+  diff.textContent = "";
+  const tWords = target.split(/\s+/);
+  const gWords = typed.split(/\s+/);
+  for (let i = 0; i < Math.max(tWords.length, gWords.length); i++) {
+    if (i < gWords.length) {
+      const okWord = i < tWords.length && gWords[i] === tWords[i];
+      diff.append(el("span", okWord ? "diff-ok" : "diff-bad", gWords[i]), document.createTextNode(" "));
+    }
+    if (i >= gWords.length) {
+      diff.append(el("span", "diff-miss", tWords[i]), document.createTextNode(" "));
+    }
+  }
+  recordMistakeResult(state.item.key, correct, {
+    kind: "dictation",
+    question: { q: state.item.text, options: [], answer: 0, explain: state.item.hint },
+    topicId: null,
+    title: "دیکته: " + state.kind,
+  });
+  showStatus(correct ? "درست ✓" : "نادرست ✗ — کلمات نادرست زیر خط کشیده شده‌اند");
+}
 
 async function renderWordCard(word) {
   const loading = document.getElementById("card-loading");
@@ -615,6 +976,22 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const btn of document.querySelectorAll(".skill-list [data-soon]")) {
     btn.addEventListener("click", () => showStatus("این بخش در فازهای بعدی ساخته می‌شود"));
   }
+  document.getElementById("grammar-review-btn").addEventListener("click", () => {
+    navigate("#/grammar/review");
+  });
+  document.getElementById("quiz-again").addEventListener("click", () => {
+    const state = quizState;
+    if (state && state.kind === "topic" && state.topicId) navigate("#/grammar/" + state.topicId);
+    else navigate("#/grammar/review");
+  });
+  document.getElementById("quiz-back").addEventListener("click", () => navigate("#/grammar"));
+  for (const btn of document.querySelectorAll("[data-drill]")) {
+    btn.addEventListener("click", () => navigate("#/dictation/" + btn.dataset.drill));
+  }
+  document.getElementById("dictation-play").addEventListener("click", playDictation);
+  document.getElementById("dictation-repeat").addEventListener("click", playDictation);
+  document.getElementById("dictation-check").addEventListener("click", checkDictation);
+  document.getElementById("dictation-next").addEventListener("click", () => nextDictationItem());
 
   const search = document.getElementById("vocab-search");
   const startFrom = document.getElementById("start-from");
