@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#3d4cc0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1324" media="(prefers-color-scheme: dark)">
 <title>IELTS Coach</title>
@@ -17,6 +18,10 @@
   <h1 id="screen-title">مسیر امروز</h1>
 </header>
 <div id="offline-banner" class="banner" hidden>آفلاین هستید؛ داده‌های ذخیره‌شده در دسترس است.</div>
+<div id="update-banner" class="banner" hidden>
+  <span>نسخه‌ی جدید آماده است.</span>
+  <button id="update-btn" class="banner-btn" type="button">به‌روزرسانی</button>
+</div>
 <div id="status" class="banner status" role="status" hidden></div>
 
 <main id="main">
@@ -39,11 +44,11 @@
   <section id="screen-skills" class="screen" hidden>
     <h2>مهارت‌ها</h2>
     <ul class="skill-list">
-      <li><button class="task" style="--c:var(--grammar)" data-soon="گرامر"><b>گرامر</b><span class="muted">فاز ۳</span></button></li>
-      <li><button class="task" style="--c:var(--listen)" data-soon="دیکته"><b>شنیدن و دیکته</b><span class="muted">فاز ۳</span></button></li>
-      <li><button class="task" style="--c:var(--speak)" data-soon="صحبت کردن"><b>صحبت کردن</b><span class="muted">فاز ۴</span></button></li>
-      <li><button class="task" style="--c:var(--write)" data-soon="نوشتن"><b>نوشتن</b><span class="muted">فاز ۴</span></button></li>
-      <li><button class="task" style="--c:var(--read)" data-soon="خواندن"><b>خواندن</b><span class="muted">فاز ۵</span></button></li>
+      <li><button class="task" data-soon="گرامر" data-skill="grammar"><b>گرامر</b><span class="muted">فاز ۳</span></button></li>
+      <li><button class="task" data-soon="دیکته" data-skill="listen"><b>شنیدن و دیکته</b><span class="muted">فاز ۳</span></button></li>
+      <li><button class="task" data-soon="صحبت کردن" data-skill="speak"><b>صحبت کردن</b><span class="muted">فاز ۴</span></button></li>
+      <li><button class="task" data-soon="نوشتن" data-skill="write"><b>نوشتن</b><span class="muted">فاز ۴</span></button></li>
+      <li><button class="task" data-soon="خواندن" data-skill="read"><b>خواندن</b><span class="muted">فاز ۵</span></button></li>
     </ul>
   </section>
 
@@ -72,6 +77,13 @@
     <input type="file" id="import-file" accept="application/json,.json" hidden>
     <h2>درباره</h2>
     <p class="muted" id="build-info">IELTS Coach</p>
+    <h2>راهنمای نصب</h2>
+    <ol class="guide">
+      <li>این صفحه را در کروم اندروید باز کنید.</li>
+      <li>از منوی سه‌نقطه، «Add to Home screen» را بزنید.</li>
+      <li>پس از اولین بارگذاری، برنامه بدون اینترنت هم کار می‌کند.</li>
+      <li>هفته‌ای یک‌بار از تنظیمات، خروجی JSON بگیرید.</li>
+    </ol>
   </section>
 </main>
 

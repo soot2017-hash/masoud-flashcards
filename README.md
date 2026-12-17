@@ -21,10 +21,17 @@ ATTRIBUTION.md every data source, version and licence
 
 ```bash
 python build.py          # writes site/
-python -m unittest discover -s tests -v
+pip install pytest playwright
+playwright install --with-deps chromium
+pytest                   # unit tests + tests/e2e (Playwright, mobile viewport)
+python scripts/screenshots.py site docs/screenshots
 ```
 
-No third-party dependencies; Python 3.12 standard library only.
+No runtime third-party dependencies; Python 3.12 standard library for the build.
+pytest and Playwright are test-only dependencies.
+
+`PROGRESS.md` tracks done / in progress / next / open questions and is updated with
+every commit.
 
 ## Phases
 

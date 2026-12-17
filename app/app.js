@@ -13,6 +13,12 @@ const TITLES = {
 
 const DB_NAME = "ielts-coach";
 const DB_VERSION = 1;
+const MIGRATIONS = {
+  1: (db) => {
+    if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+  },
+};
+const BACKUP_INTERVAL_DAYS = 7;
 
 let db = null;
 
@@ -20,12 +26,15 @@ function openDb() {
   return new Promise((resolve) => {
     if (!("indexedDB" in window)) return resolve(null);
     const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = () => {
-      const d = req.result;
-      if (!d.objectStoreNames.contains("kv")) d.createObjectStore("kv");
+    req.onupgradeneeded = (event) => {
+      const target = req.result;
+      for (let v = event.oldVersion + 1; v <= DB_VERSION; v++) {
+        if (MIGRATIONS[v]) MIGRATIONS[v](target);
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => resolve(null);
+    req.onblocked = () => resolve(null);
   });
 }
 
@@ -68,14 +77,14 @@ async function cycleTheme() {
 }
 
 let statusTimer = null;
-function showStatus(message) {
+function showStatus(message, millis) {
   const el = document.getElementById("status");
   el.textContent = message;
   el.hidden = false;
   clearTimeout(statusTimer);
   statusTimer = setTimeout(() => {
     el.hidden = true;
-  }, 2500);
+  }, millis || 2500);
 }
 
 function currentScreen() {
@@ -103,33 +112,28 @@ function navigate(hash) {
   else location.hash = hash;
 }
 
+function readAllRows(store) {
+  return new Promise((resolve, reject) => {
+    const rows = [];
+    const req = store.openCursor();
+    req.onsuccess = () => {
+      const cursor = req.result;
+      if (cursor) {
+        rows.push({ key: cursor.key, value: cursor.value });
+        cursor.continue();
+      } else resolve(rows);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
 async function exportData() {
   if (!db) return showStatus("پایگاه داده در دسترس نیست");
-  const dump = { app: "ielts-coach", version: DB_VERSION, stores: {} };
-  const names = [...db.objectStoreNames];
-  await Promise.all(
-    names.map(
-      (name) =>
-        new Promise((resolve) => {
-          const tx = db.transaction(name, "readonly");
-          const store = tx.objectStore(name);
-          const out = [];
-          const cursorReq = store.openCursor();
-          cursorReq.onsuccess = () => {
-            const cursor = cursorReq.result;
-            if (cursor) {
-              out.push({ key: cursor.key, value: cursor.value });
-              cursor.continue();
-            } else resolve();
-          };
-          cursorReq.onerror = () => resolve();
-          tx.oncomplete = () => {
-            dump.stores[name] = out;
-            resolve();
-          };
-        })
-    )
-  );
+  const dump = { app: "ielts-coach", schemaVersion: DB_VERSION, stores: {} };
+  for (const name of db.objectStoreNames) {
+    const tx = db.transaction(name, "readonly");
+    dump.stores[name] = await readAllRows(tx.objectStore(name));
+  }
   const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -137,37 +141,82 @@ async function exportData() {
   a.download = "ielts-coach-export.json";
   a.click();
   URL.revokeObjectURL(url);
+  await kvSet("last-backup", new Date().toISOString());
   showStatus("خروجی ذخیره شد");
 }
 
-function importData(file) {
+function validateDump(dump) {
+  if (!dump || dump.app !== "ielts-coach" || typeof dump.stores !== "object") return false;
+  if (!Number.isInteger(dump.schemaVersion) || dump.schemaVersion < 1 || dump.schemaVersion > DB_VERSION) {
+    return false;
+  }
+  return Object.values(dump.stores).every(
+    (rows) =>
+      Array.isArray(rows) &&
+      rows.every((row) => row !== null && typeof row === "object" && row.key !== undefined && "value" in row)
+  );
+}
+
+async function importData(file) {
   if (!db) return showStatus("پایگاه داده در دسترس نیست");
-  const reader = new FileReader();
-  reader.onload = async () => {
-    let dump;
-    try {
-      dump = JSON.parse(reader.result);
-    } catch {
-      return showStatus("فایل معتبر نیست");
-    }
-    if (dump.app !== "ielts-coach" || typeof dump.stores !== "object") {
-      return showStatus("فایل معتبر نیست");
-    }
-    for (const [name, rows] of Object.entries(dump.stores)) {
-      if (!db.objectStoreNames.contains(name) || !Array.isArray(rows)) continue;
-      await new Promise((resolve) => {
-        const tx = db.transaction(name, "readwrite");
-        const store = tx.objectStore(name);
-        store.clear();
-        for (const row of rows) store.put(row.value, row.key);
-        tx.oncomplete = resolve;
-        tx.onerror = resolve;
+  const text = await file.text();
+  let dump;
+  try {
+    dump = JSON.parse(text);
+  } catch {
+    return showStatus("فایل معتبر نیست");
+  }
+  if (!validateDump(dump)) return showStatus("فایل معتبر نیست");
+  const ok = confirm(
+    "بازیابی، همه‌ی داده‌های فعلی این برنامه را بازنویسی می‌کند. ادامه می‌دهید؟"
+  );
+  if (!ok) return showStatus("بازیابی لغو شد");
+  for (const [name, rows] of Object.entries(dump.stores)) {
+    if (!db.objectStoreNames.contains(name)) continue;
+    await new Promise((resolve) => {
+      const tx = db.transaction(name, "readwrite");
+      const store = tx.objectStore(name);
+      store.clear();
+      for (const row of rows) store.put(row.value, row.key);
+      tx.oncomplete = resolve;
+      tx.onerror = resolve;
+    });
+  }
+  await loadTheme();
+  showStatus("بازیابی انجام شد");
+}
+
+async function maybeRemindBackup() {
+  const last = await kvGet("last-backup");
+  const due =
+    !last ||
+    Date.now() - new Date(last).getTime() > BACKUP_INTERVAL_DAYS * 24 * 60 * 60 * 1000;
+  if (due) {
+    showStatus("وقت پشتیبان‌گیری است؛ از تنظیمات، خروجی JSON بگیرید.", 6000);
+  }
+}
+
+function bindUpdateBanner() {
+  const banner = document.getElementById("update-banner");
+  const button = document.getElementById("update-btn");
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("./sw.js").then((registration) => {
+    registration.addEventListener("updatefound", () => {
+      const worker = registration.installing;
+      if (!worker) return;
+      worker.addEventListener("statechange", () => {
+        if (worker.state === "installed" && navigator.serviceWorker.controller) {
+          banner.hidden = false;
+        }
       });
-    }
-    await loadTheme();
-    showStatus("بازیابی انجام شد");
-  };
-  reader.readAsText(file);
+    });
+  });
+  button.addEventListener("click", () => {
+    navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
+  });
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!banner.hidden) location.reload();
+  });
 }
 
 function bindOfflineBanner() {
@@ -209,8 +258,20 @@ async function loadSources() {
     list.textContent = "";
     const err = document.createElement("div");
     err.className = "empty-state";
-    err.innerHTML = '<p class="empty-title">بارگذاری منابع ناموفق بود</p><p class="muted">اتصال را بررسی کنید و دوباره تلاش کنید.</p>';
+    const title = document.createElement("p");
+    title.className = "empty-title";
+    title.textContent = "بارگذاری منابع ناموفق بود";
+    const hint = document.createElement("p");
+    hint.className = "muted";
+    hint.textContent = "اتصال را بررسی کنید و دوباره تلاش کنید.";
+    err.append(title, hint);
     list.append(err);
+  }
+}
+
+async function requestPersistentStorage() {
+  if (navigator.storage && navigator.storage.persist) {
+    await navigator.storage.persist();
   }
 }
 
@@ -218,7 +279,10 @@ async function init() {
   db = await openDb();
   await loadTheme();
   bindOfflineBanner();
+  bindUpdateBanner();
+  await requestPersistentStorage();
   await loadSources();
+  await maybeRemindBackup();
   render();
 }
 
@@ -249,9 +313,3 @@ document.addEventListener("DOMContentLoaded", () => {
     .catch(() => {});
   init();
 });
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
