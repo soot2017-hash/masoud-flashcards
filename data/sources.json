@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Open English WordNet 2025",
+    "url": "https://en-word.net/downloads",
+    "use": "تعریف واژه‌ها، مترادف‌ها و متضادهای هر معنا",
+    "licence": "CC BY 4.0"
+  },
+  {
+    "name": "NGSL 1.2 and NAWL 1.2",
+    "url": "https://www.newgeneralservicelist.com/",
+    "use": "سطح بسامد واژه‌های عمومی و آکادمیک",
+    "licence": "CC BY-SA 4.0"
+  },
+  {
+    "name": "Tatoeba",
+    "url": "https://tatoeba.org/",
+    "use": "جمله‌های نمونه، تمرین جاخالی و دیکته (متن؛ بدون استفاده از صدا)",
+    "licence": "CC BY 2.0 FR یا CC0 (بسته به جمله)"
+  },
+  {
+    "name": "TS-FSRS",
+    "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+    "use": "زمان‌بندی اختیاری مرور",
+    "licence": "MIT"
+  },
+  {
+    "name": "Vazirmatn font",
+    "url": "https://github.com/rastikerdar/vazirmatn",
+    "use": "فونت فارسی رابط کاربری",
+    "licence": "SIL Open Font License 1.1"
+  },
+  {
+    "name": "Source Serif 4",
+    "url": "https://github.com/adobe-fonts/source-serif",
+    "use": "فونت سرنویس‌های انگلیسی",
+    "licence": "SIL Open Font License 1.1"
+  }
+]

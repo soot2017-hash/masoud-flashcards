@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#3d4cc0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1324" media="(prefers-color-scheme: dark)">
+<title>IELTS Coach</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="back" class="back" hidden aria-label="بازگشت">&#x2192;</button>
+  <h1 id="screen-title">مسیر امروز</h1>
+</header>
+<div id="offline-banner" class="banner" hidden>آفلاین هستید؛ داده‌های ذخیره‌شده در دسترس است.</div>
+<div id="update-banner" class="banner" hidden>
+  <span>نسخه‌ی جدید آماده است.</span>
+  <button id="update-btn" class="banner-btn" type="button">به‌روزرسانی</button>
+</div>
+<div id="status" class="banner status" role="status" hidden></div>
+
+<main id="main">
+  <section id="screen-today" class="screen" aria-labelledby="screen-title">
+    <div class="empty-state" id="today-empty">
+      <p class="empty-title">مسیر امروز خالی است</p>
+      <p class="muted">برنامه‌ی روزانه در فازهای بعدی، بر اساس تاریخ آزمون و زمان مطالعه‌ی شما ساخته می‌شود.</p>
+    </div>
+    <ol class="path" id="today-path" hidden></ol>
+  </section>
+
+  <section id="screen-vocab" class="screen" hidden>
+    <div class="empty-state">
+      <p class="empty-title">هنوز کارتی اضافه نشده است</p>
+      <p class="muted">افزودن دستی واژه‌ها و افعال عبارتی، و کارت‌های WordNet در فاز ۲ فعال می‌شود.</p>
+    </div>
+    <button class="go" id="add-word" type="button">افزودن واژه</button>
+  </section>
+
+  <section id="screen-skills" class="screen" hidden>
+    <h2>مهارت‌ها</h2>
+    <ul class="skill-list">
+      <li><button class="task" data-soon="گرامر" data-skill="grammar"><b>گرامر</b><span class="muted">فاز ۳</span></button></li>
+      <li><button class="task" data-soon="دیکته" data-skill="listen"><b>شنیدن و دیکته</b><span class="muted">فاز ۳</span></button></li>
+      <li><button class="task" data-soon="صحبت کردن" data-skill="speak"><b>صحبت کردن</b><span class="muted">فاز ۴</span></button></li>
+      <li><button class="task" data-soon="نوشتن" data-skill="write"><b>نوشتن</b><span class="muted">فاز ۴</span></button></li>
+      <li><button class="task" data-soon="خواندن" data-skill="read"><b>خواندن</b><span class="muted">فاز ۵</span></button></li>
+    </ul>
+  </section>
+
+  <section id="screen-progress" class="screen" hidden>
+    <div class="empty-state">
+      <p class="empty-title">هنوز پیشرفتی ثبت نشده است</p>
+      <p class="muted">گزارش نواحی ضعیف، زنجیره‌ی روزهای مطالعه و برنامه‌ی روزانه در فاز ۵ ساخته می‌شود.</p>
+    </div>
+    <ul class="settings-list">
+      <li><button class="task" data-nav="#/sources"><b>منابع</b><span class="muted">فهرست منابع و مجوزها</span></button></li>
+      <li><button class="task" data-nav="#/settings"><b>تنظیمات</b><span class="muted">پوسته، پشتیبان‌گیری</span></button></li>
+    </ul>
+  </section>
+
+  <section id="screen-sources" class="screen" hidden>
+    <h2>منابع</h2>
+    <div id="sources-list"></div>
+  </section>
+
+  <section id="screen-settings" class="screen" hidden>
+    <h2>پوسته</h2>
+    <button class="go" id="theme-toggle" type="button">تغییر پوسته</button>
+    <h2>پشتیبان‌گیری</h2>
+    <button class="go" id="export-btn" type="button">خروجی JSON</button>
+    <button class="go" id="import-btn" type="button">بازیابی از فایل</button>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+    <h2>درباره</h2>
+    <p class="muted" id="build-info">IELTS Coach</p>
+    <h2>راهنمای نصب</h2>
+    <ol class="guide">
+      <li>این صفحه را در کروم اندروید باز کنید.</li>
+      <li>از منوی سه‌نقطه، «Add to Home screen» را بزنید.</li>
+      <li>پس از اولین بارگذاری، برنامه بدون اینترنت هم کار می‌کند.</li>
+      <li>هفته‌ای یک‌بار از تنظیمات، خروجی JSON بگیرید.</li>
+    </ol>
+  </section>
+</main>
+
+<nav aria-label="ناوبری اصلی">
+  <button data-nav="#/today" aria-current="page">امروز</button>
+  <button data-nav="#/vocab">واژگان</button>
+  <button data-nav="#/skills">مهارت‌ها</button>
+  <button data-nav="#/progress">پیشرفت</button>
+</nav>
+
+<script src="./app.js"></script>
+</body>
+</html>
