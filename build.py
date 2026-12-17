@@ -7,6 +7,9 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from build_vocab import build_vocabulary, write_vocabulary
+
 ROOT = Path(__file__).resolve().parent
 APP_DIR = ROOT / "app"
 DATA_DIR = ROOT / "data"
@@ -122,6 +125,8 @@ def build(out_dir=DEFAULT_OUT):
     if APK_PATH.is_file():
         shutil.copyfile(APK_PATH, out_dir / "app-debug.apk")
         apk_included = True
+
+    vocab_stats = write_vocabulary(out_dir, *build_vocabulary())
 
     (out_dir / "icons").mkdir(parents=True, exist_ok=True)
     (out_dir / "icons" / "icon-192.png").write_bytes(make_icon(192))
