@@ -132,6 +132,10 @@ def build(out_dir=DEFAULT_OUT):
     (out_dir / "data" / "grammar-1.json").write_text(
         grammar_path.read_text(encoding="utf-8"), encoding="utf-8"
     )
+    for name in ("writing-1.json", "speaking-1.json"):
+        (out_dir / "data" / name).write_text(
+            (DATA_DIR / name).read_text(encoding="utf-8"), encoding="utf-8"
+        )
 
     (out_dir / "icons").mkdir(parents=True, exist_ok=True)
     (out_dir / "icons" / "icon-192.png").write_bytes(make_icon(192))

@@ -1,12 +1,14 @@
 "use strict";
 
-const SCREENS = ["today", "vocab", "grammar", "dictation", "skills", "progress", "sources", "settings"];
-const NAV_ROOTS = ["today", "vocab", "grammar", "dictation", "skills", "progress"];
+const SCREENS = ["today", "vocab", "grammar", "dictation", "writing", "speaking", "skills", "progress", "sources", "settings"];
+const NAV_ROOTS = ["today", "vocab", "grammar", "dictation", "writing", "speaking", "skills", "progress"];
 const TITLES = {
   today: "مسیر امروز",
   vocab: "واژگان",
   grammar: "گرامر",
   dictation: "شنیدن و دیکته",
+  writing: "نوشتن",
+  speaking: "صحبت کردن",
   skills: "مهارت‌ها",
   progress: "پیشرفت",
   sources: "منابع",
@@ -14,7 +16,7 @@ const TITLES = {
 };
 
 const DB_NAME = "ielts-coach";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 const MIGRATIONS = {
   1: (db) => {
     if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
@@ -24,6 +26,9 @@ const MIGRATIONS = {
   },
   3: (db) => {
     if (!db.objectStoreNames.contains("mistakes")) db.createObjectStore("mistakes", { keyPath: "id" });
+  },
+  4: (db) => {
+    if (!db.objectStoreNames.contains("attempts")) db.createObjectStore("attempts", { keyPath: "id" });
   },
 };
 const BACKUP_INTERVAL_DAYS = 7;
@@ -138,6 +143,35 @@ function deleteMistake(id) {
   });
 }
 
+function attemptsStore(mode) {
+  if (!db || !db.objectStoreNames.contains("attempts")) return null;
+  return db.transaction("attempts", mode).objectStore("attempts");
+}
+
+function getAllAttempts() {
+  return storeRequest(attemptsStore("readonly"), "getAll");
+}
+
+function putAttempt(record) {
+  return new Promise((resolve) => {
+    const store = attemptsStore("readwrite");
+    if (!store) return resolve(false);
+    store.put(record);
+    store.transaction.oncomplete = () => resolve(true);
+    store.transaction.onerror = () => resolve(false);
+  });
+}
+
+function deleteAttempt(id) {
+  return new Promise((resolve) => {
+    const store = attemptsStore("readwrite");
+    if (!store) return resolve(false);
+    store.delete(id);
+    store.transaction.oncomplete = () => resolve(true);
+    store.transaction.onerror = () => resolve(false);
+  });
+}
+
 async function recordMistakeResult(id, correct, payload) {
   const today = localDay();
   if (!correct) {
@@ -209,6 +243,8 @@ function render() {
   if (route.screen === "vocab" && route.arg) subScreens.push("vocab");
   if (route.screen === "grammar" && route.arg) subScreens.push("grammar");
   if (route.screen === "dictation" && route.arg) subScreens.push("dictation");
+  if (route.screen === "writing" && route.arg) subScreens.push("writing");
+  if (route.screen === "speaking" && route.arg) subScreens.push("speaking");
   document.getElementById("back").hidden = !subScreens.includes(route.screen);
   for (const btn of document.querySelectorAll("nav button")) {
     const target = btn.dataset.nav.replace("#/", "");
@@ -218,6 +254,8 @@ function render() {
   if (route.screen === "vocab") renderVocab(route.arg);
   if (route.screen === "grammar") renderGrammar(route.arg);
   if (route.screen === "dictation") renderDictation(route.arg);
+  if (route.screen === "writing") renderWriting(route.arg);
+  if (route.screen === "speaking") renderSpeaking(route.arg);
 }
 
 function navigate(hash) {
@@ -478,6 +516,475 @@ function finishQuiz() {
   document.getElementById("quiz-score-note").textContent =
     state.score === state.items.length ? "عالی! همه درست بود." : "اشتباه‌ها برای مرور ذخیره شدند.";
   if (state.kind === "review") refreshGrammarHome();
+}
+
+const writingCache = { data: null };
+
+async function loadWritingData() {
+  if (writingCache.data) return writingCache.data;
+  const res = await fetch("./data/writing-1.json");
+  if (!res.ok) throw new Error("writing data missing");
+  const data = await res.json();
+  writingCache.data = data;
+  return data;
+}
+
+const WRITING_SECONDS = 40 * 60;
+
+let writingState = null;
+let writingTimer = null;
+
+function writingClock(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return "زمان: " + m + ":" + String(s).padStart(2, "0");
+}
+
+function stopWritingTimer() {
+  clearInterval(writingTimer);
+  writingTimer = null;
+}
+
+function countWords(text) {
+  const matches = text.trim().match(/\S+/g);
+  return matches ? matches.length : 0;
+}
+
+function persianNumber(n) {
+  return String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
+
+function renderWriting(arg) {
+  const home = document.getElementById("writing-home");
+  const editor = document.getElementById("writing-editor");
+  if (!arg) {
+    home.hidden = false;
+    editor.hidden = true;
+    writingState = null;
+    stopWritingTimer();
+    refreshWritingHome();
+    return;
+  }
+  home.hidden = true;
+  editor.hidden = false;
+  startWritingEditor(arg);
+}
+
+async function refreshWritingHome() {
+  let mode = await kvGet("exam-module");
+  if (mode !== "academic" && mode !== "general") mode = "academic";
+  document.getElementById("mode-academic").classList.toggle("chip-on", mode === "academic");
+  document.getElementById("mode-general").classList.toggle("chip-on", mode === "general");
+  let data = null;
+  try {
+    data = await loadWritingData();
+  } catch {
+    const list = document.getElementById("writing-prompts");
+    list.textContent = "";
+    const li = el("li");
+    li.append(el("p", "empty-title", "بارگذاری داده‌ی نوشتن ناموفق بود"));
+    list.append(li);
+    return;
+  }
+  const prompts = data.task2.concat(mode === "general" ? data.task1_general : data.task1_academic);
+  const list = document.getElementById("writing-prompts");
+  list.textContent = "";
+  for (const p of prompts) {
+    const li = document.createElement("li");
+    li.style.setProperty("--c", "var(--write)");
+    const btn = document.createElement("button");
+    btn.className = "task";
+    btn.append(
+      el("b", null, p.type === "letter" ? "نامه" : p.type.replace("-", " ")),
+      el("span", "muted", p.prompt.slice(0, 90) + "…")
+    );
+    btn.addEventListener("click", () => navigate("#/writing/" + p.id));
+    li.append(btn);
+    list.append(li);
+  }
+  const attempts = ((await getAllAttempts()) || []).filter((a) => a.kind === "writing");
+  const alist = document.getElementById("writing-attempts");
+  alist.textContent = "";
+  document.getElementById("writing-empty").hidden = attempts.length > 0;
+  for (const a of attempts.sort((x, y) => y.createdAt.localeCompare(x.createdAt))) {
+    const li = document.createElement("li");
+    li.style.setProperty("--c", "var(--write)");
+    const btn = document.createElement("button");
+    btn.className = "task";
+    btn.append(
+      el("b", null, a.title),
+      el("span", "muted", a.words + " کلمه — " + a.createdAt.slice(0, 10))
+    );
+    btn.addEventListener("click", () => navigate("#/writing/attempt:" + a.id));
+    li.append(btn);
+    const del = el("button", "chip", "حذف");
+    del.type = "button";
+    del.addEventListener("click", async () => {
+      await deleteAttempt(a.id);
+      refreshWritingHome();
+    });
+    li.append(del);
+    alist.append(li);
+  }
+}
+
+async function startWritingEditor(arg) {
+  if (arg.startsWith("attempt:")) {
+    const attempt = ((await getAllAttempts()) || []).find((a) => a.id === arg.slice(8));
+    if (!attempt) {
+      navigate("#/writing");
+      return;
+    }
+    writingState = {
+      promptId: attempt.promptId,
+      title: attempt.title,
+      prompt: "",
+      minWords: attempt.minWords || 0,
+      seconds: attempt.seconds || 0,
+      existingId: null,
+    };
+    document.getElementById("writing-prompt").textContent = "متن ذخیره‌شده — " + attempt.title;
+    document.getElementById("writing-text").value = attempt.text;
+    renderWritingChecklist(attempt.checked || []);
+    updateWritingCount();
+    return;
+  }
+  let prompt = null;
+  try {
+    const data = await loadWritingData();
+    prompt = data.task2.concat(data.task1_academic, data.task1_general).find((p) => p.id === arg) || null;
+  } catch {
+    prompt = null;
+  }
+  if (!prompt) {
+    navigate("#/writing");
+    return;
+  }
+  writingState = { promptId: prompt.id, title: "", prompt: prompt.prompt, minWords: prompt.minWords, seconds: 0, existingId: null };
+  document.getElementById("writing-prompt").textContent = prompt.prompt;
+  document.getElementById("writing-minwords").textContent = "حداقل " + persianNumber(prompt.minWords) + " کلمه";
+  document.getElementById("writing-text").value = "";
+  document.getElementById("writing-saved-note").hidden = true;
+  renderWritingChecklist([]);
+  updateWritingCount();
+  document.getElementById("writing-timer").textContent = writingClock(0);
+  stopWritingTimer();
+  const started = Date.now();
+  writingTimer = setInterval(() => {
+    writingState.seconds = Math.floor((Date.now() - started) / 1000);
+    document.getElementById("writing-timer").textContent = writingClock(writingState.seconds);
+  }, 1000);
+}
+
+function renderWritingChecklist(checked) {
+  const box = document.getElementById("writing-checklist");
+  box.textContent = "";
+  loadWritingData().then((data) => {
+    for (let i = 0; i < data.checklist.length; i++) {
+      const label = el("label", "check-item");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = checked.includes(i);
+      input.addEventListener("change", updateWritingCount);
+      label.append(input, document.createTextNode(" " + data.checklist[i]));
+      box.append(label);
+    }
+  });
+}
+
+function updateWritingCount() {
+  const words = countWords(document.getElementById("writing-text").value);
+  document.getElementById("writing-count").textContent = persianNumber(words) + " کلمه";
+}
+
+async function saveWritingAttempt() {
+  if (!writingState) return;
+  const text = document.getElementById("writing-text").value.trim();
+  if (!text) {
+    showStatus("متن خالی است");
+    return;
+  }
+  const checked = [];
+  document.querySelectorAll("#writing-checklist label input").forEach((input, i) => {
+    if (input.checked) checked.push(i);
+  });
+  const minWords = writingState.minWords;
+  const ok = minWords ? countWords(text) >= minWords : true;
+  let title = writingState.title || writingState.promptId;
+  if (!writingState.title) {
+    try {
+      const data = await loadWritingData();
+      const p = data.task2.concat(data.task1_academic, data.task1_general).find((x) => x.id === writingState.promptId);
+      if (p) title = p.id;
+    } catch {}
+  }
+  const record = {
+    id: "w-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e6).toString(36),
+    kind: "writing",
+    promptId: writingState.promptId,
+    title: title,
+    text: text,
+    words: countWords(text),
+    minWords: minWords,
+    seconds: writingState.seconds,
+    checked: checked,
+    createdAt: new Date().toISOString(),
+  };
+  await putAttempt(record);
+  stopWritingTimer();
+  document.getElementById("writing-saved-note").hidden = false;
+  showStatus(ok ? "ذخیره شد ✓" : "ذخیره شد — به حداقل کلمه نرسیده است");
+}
+
+const speakingCache = { data: null };
+
+async function loadSpeakingData() {
+  if (speakingCache.data) return speakingCache.data;
+  const res = await fetch("./data/speaking-1.json");
+  if (!res.ok) throw new Error("speaking data missing");
+  const data = await res.json();
+  speakingCache.data = data;
+  return data;
+}
+
+const SPEAKING_PARTS = { part1: "بخش ۱", part2: "بخش ۲", part3: "بخش ۳" };
+
+let speakingState = null;
+let speakingTimer = null;
+
+function stopSpeakingTimer() {
+  clearInterval(speakingTimer);
+  speakingTimer = null;
+}
+
+function speakingClock(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+function renderSpeaking(arg) {
+  const home = document.getElementById("speaking-home");
+  const drill = document.getElementById("speaking-drill");
+  if (!arg) {
+    home.hidden = false;
+    drill.hidden = true;
+    document.getElementById("speaking-items").hidden = true;
+    speakingState = null;
+    stopSpeakingTimer();
+    refreshSpeakingAttempts();
+    return;
+  }
+  const [part, itemId] = arg.split("/");
+  if (!SPEAKING_PARTS[part]) {
+    navigate("#/speaking");
+    return;
+  }
+  if (!itemId) {
+    home.hidden = false;
+    drill.hidden = true;
+    speakingState = null;
+    stopSpeakingTimer();
+    refreshSpeakingItems(part);
+    return;
+  }
+  home.hidden = true;
+  drill.hidden = false;
+  startSpeakingDrill(part, itemId);
+}
+
+async function refreshSpeakingItems(part) {
+  const list = document.getElementById("speaking-items");
+  list.hidden = false;
+  list.textContent = "";
+  let data = null;
+  try {
+    data = await loadSpeakingData();
+  } catch {
+    const li = el("li");
+    li.append(el("p", "empty-title", "بارگذاری داده‌ی صحبت کردن ناموفق بود"));
+    list.append(li);
+    return;
+  }
+  for (const item of data[part]) {
+    const li = document.createElement("li");
+    li.style.setProperty("--c", "var(--speak)");
+    const btn = document.createElement("button");
+    btn.className = "task";
+    const title = item.title || item.topic;
+    btn.append(el("b", null, title), el("span", "muted", (item.questions || item.bullets || []).length + " مورد"));
+    btn.addEventListener("click", () => navigate("#/speaking/" + part + "/" + item.id));
+    li.append(btn);
+    list.append(li);
+  }
+  refreshSpeakingAttempts();
+}
+
+async function refreshSpeakingAttempts() {
+  const attempts = ((await getAllAttempts()) || []).filter((a) => a.kind === "speaking");
+  const alist = document.getElementById("speaking-attempts");
+  alist.textContent = "";
+  document.getElementById("speaking-empty").hidden = attempts.length > 0;
+  for (const a of attempts.sort((x, y) => y.createdAt.localeCompare(x.createdAt))) {
+    const li = document.createElement("li");
+    li.style.setProperty("--c", "var(--speak)");
+    const btn = document.createElement("button");
+    btn.className = "task";
+    btn.append(el("b", null, a.title), el("span", "muted", a.createdAt.slice(0, 10) + (a.notes ? " — " + a.notes.slice(0, 40) + "…" : "")));
+    li.append(btn);
+    const del = el("button", "chip", "حذف");
+    del.type = "button";
+    del.addEventListener("click", async () => {
+      await deleteAttempt(a.id);
+      refreshSpeakingAttempts();
+    });
+    li.append(del);
+    alist.append(li);
+  }
+}
+
+async function startSpeakingDrill(part, itemId) {
+  let item = null;
+  try {
+    item = (await loadSpeakingData())[part].find((x) => x.id === itemId) || null;
+  } catch {
+    item = null;
+  }
+  if (!item) {
+    navigate("#/speaking/" + part);
+    return;
+  }
+  speakingState = { part: part, itemId: item.id, title: SPEAKING_PARTS[part] + " — " + (item.title || item.topic), phase: null, remaining: 0, seconds: 0 };
+  document.getElementById("speaking-title").textContent = speakingState.title;
+  const qbox = document.getElementById("speaking-questions");
+  qbox.textContent = "";
+  const list = item.questions || item.bullets || [];
+  const ordered = document.createElement("ol");
+  ordered.className = "guide";
+  for (const line of list) {
+    const li = document.createElement("li");
+    li.textContent = line;
+    ordered.append(li);
+  }
+  qbox.append(ordered);
+  const timerbox = document.getElementById("speaking-timerbox");
+  if (part === "part2") {
+    timerbox.hidden = false;
+    beginSpeakingPhase("prep");
+  } else {
+    timerbox.hidden = true;
+  }
+  document.getElementById("speaking-notes").value = "";
+  document.getElementById("speaking-saved-note").hidden = true;
+  setupRecording();
+  refreshSpeakingAttempts();
+}
+
+function beginSpeakingPhase(phase) {
+  stopSpeakingTimer();
+  const state = speakingState;
+  state.phase = phase;
+  state.remaining = phase === "prep" ? 60 : 120;
+  state.seconds = 0;
+  document.getElementById("speaking-timer-label").textContent =
+    phase === "prep" ? "آماده‌سازی (۱ دقیقه)" : "صحبت کنید (۲ دقیقه)";
+  document.getElementById("speaking-timer").textContent = speakingClock(state.remaining);
+  const started = Date.now();
+  speakingTimer = setInterval(() => {
+    state.remaining -= 1;
+    state.seconds += 1;
+    document.getElementById("speaking-timer").textContent = speakingClock(Math.max(state.remaining, 0));
+    if (state.remaining <= 0) {
+      if (state.phase === "prep") {
+        beginSpeakingPhase("speak");
+        showStatus("آماده‌سازی تمام شد — حالا صحبت کنید");
+      } else {
+        stopSpeakingTimer();
+        showStatus("دو دقیقه تمام شد ✓");
+      }
+    }
+  }, 1000);
+}
+
+function recordingSupported() {
+  return typeof window.MediaRecorder !== "undefined" && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+}
+
+let recorder = null;
+let recorderChunks = [];
+
+function setupRecording() {
+  const box = document.getElementById("recording-box");
+  const note = document.getElementById("recording-note");
+  const start = document.getElementById("record-start");
+  const stop = document.getElementById("record-stop");
+  const play = document.getElementById("record-play");
+  const audio = document.getElementById("record-audio");
+  start.disabled = false;
+  stop.disabled = true;
+  play.disabled = true;
+  audio.hidden = true;
+  audio.src = "";
+  if (recordingSupported()) {
+    box.hidden = false;
+    note.textContent = "صدا فقط روی همین دستگاه ضبط و پخش می‌شود و جایی ارسال نمی‌شود.";
+  } else {
+    box.hidden = false;
+    note.textContent = "مرورگر شما اجازه‌ی ضبط ندارد. به‌جای ضبط، از یادداشت متنی زیر استفاده کنید.";
+  }
+}
+
+async function startRecording() {
+  if (!recordingSupported()) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorderChunks = [];
+    recorder = new window.MediaRecorder(stream);
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) recorderChunks.push(event.data);
+    };
+    recorder.onstop = () => {
+      const blob = new Blob(recorderChunks, { type: "audio/webm" });
+      const audio = document.getElementById("record-audio");
+      audio.src = URL.createObjectURL(blob);
+      audio.hidden = false;
+      document.getElementById("record-play").disabled = false;
+      for (const track of stream.getTracks()) track.stop();
+    };
+    recorder.start();
+    document.getElementById("record-start").disabled = true;
+    document.getElementById("record-stop").disabled = false;
+  } catch {
+    document.getElementById("recording-note").textContent = "دسترسی به میکروفون داده نشد. از یادداشت متنی استفاده کنید.";
+  }
+}
+
+function stopRecording() {
+  if (recorder && recorder.state === "recording") recorder.stop();
+  document.getElementById("record-start").disabled = false;
+  document.getElementById("record-stop").disabled = true;
+}
+
+async function saveSpeakingAttempt() {
+  if (!speakingState) return;
+  const notes = document.getElementById("speaking-notes").value.trim();
+  if (!notes) {
+    showStatus("یادداشت خالی است");
+    return;
+  }
+  const record = {
+    id: "s-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e6).toString(36),
+    kind: "speaking",
+    part: speakingState.part,
+    itemId: speakingState.itemId,
+    title: speakingState.title,
+    notes: notes,
+    seconds: speakingState.seconds || 0,
+    createdAt: new Date().toISOString(),
+  };
+  await putAttempt(record);
+  document.getElementById("speaking-saved-note").hidden = false;
+  showStatus("ذخیره شد ✓");
 }
 
 function el(tag, className, text) {
@@ -992,6 +1499,38 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("dictation-repeat").addEventListener("click", playDictation);
   document.getElementById("dictation-check").addEventListener("click", checkDictation);
   document.getElementById("dictation-next").addEventListener("click", () => nextDictationItem());
+  document.getElementById("mode-academic").addEventListener("click", async () => {
+    await kvSet("exam-module", "academic");
+    refreshWritingHome();
+  });
+  document.getElementById("mode-general").addEventListener("click", async () => {
+    await kvSet("exam-module", "general");
+    refreshWritingHome();
+  });
+  document.getElementById("writing-save").addEventListener("click", saveWritingAttempt);
+  document.getElementById("writing-cancel").addEventListener("click", () => navigate("#/writing"));
+  document.getElementById("writing-text").addEventListener("input", updateWritingCount);
+  for (const btn of document.querySelectorAll("[data-speak]")) {
+    btn.addEventListener("click", () => navigate("#/speaking/" + btn.dataset.speak));
+  }
+  document.getElementById("speaking-timer-start").addEventListener("click", () => {
+    if (speakingState && !speakingTimer) beginSpeakingPhase(speakingState.phase || "prep");
+  });
+  document.getElementById("speaking-timer-stop").addEventListener("click", () => {
+    stopSpeakingTimer();
+    showStatus("تایمر متوقف شد");
+  });
+  document.getElementById("record-start").addEventListener("click", startRecording);
+  document.getElementById("record-stop").addEventListener("click", stopRecording);
+  document.getElementById("record-play").addEventListener("click", () => {
+    const audio = document.getElementById("record-audio");
+    if (audio.src) audio.play();
+  });
+  document.getElementById("speaking-save").addEventListener("click", saveSpeakingAttempt);
+  document.getElementById("speaking-back").addEventListener("click", () => {
+    const state = speakingState;
+    navigate(state && state.part ? "#/speaking/" + state.part : "#/speaking");
+  });
 
   const search = document.getElementById("vocab-search");
   const startFrom = document.getElementById("start-from");

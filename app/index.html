@@ -152,11 +152,93 @@
     </div>
   </section>
 
+  <section id="screen-writing" class="screen" hidden>
+    <div id="writing-home">
+      <div class="chips" id="writing-mode-chips">
+        <span class="chips-label">ماژول آزمون:</span>
+        <button class="chip" id="mode-academic" type="button">آکادمیک</button>
+        <button class="chip" id="mode-general" type="button">جنرال</button>
+      </div>
+      <ul class="path" id="writing-prompts"></ul>
+      <div id="writing-attempts-box">
+        <h2>نوشته‌های ذخیره‌شده</h2>
+        <ul class="path" id="writing-attempts"></ul>
+        <p class="muted" id="writing-empty">هنوز نوشته‌ای ذخیره نشده است.</p>
+      </div>
+    </div>
+    <div id="writing-editor" hidden>
+      <p class="muted" id="writing-type"></p>
+      <div class="source-card">
+        <p id="writing-prompt" dir="ltr"></p>
+        <p class="muted" id="writing-minwords"></p>
+      </div>
+      <p class="muted" id="writing-timer">زمان: ۰:۰۰</p>
+      <textarea id="writing-text" rows="10" dir="ltr" spellcheck="false"
+                placeholder="متن خود را اینجا بنویسید…"></textarea>
+      <p class="muted"><span id="writing-count">۰ کلمه</span></p>
+      <div id="writing-checklist"></div>
+      <div class="actions">
+        <button class="go" id="writing-save" type="button">ذخیره</button>
+        <button class="go" id="writing-cancel" type="button">انصراف</button>
+      </div>
+      <p class="muted" id="writing-saved-note" hidden>ذخیره شد. نوشته‌ها در تنظیمات قابل خروجی‌گیری هستند.</p>
+    </div>
+  </section>
+
+  <section id="screen-speaking" class="screen" hidden>
+    <div id="speaking-home">
+      <ul class="skill-list">
+        <li><button class="task" data-speak="part1" data-skill="speak"><b>بخش ۱</b><span class="muted">پرسش‌های کوتاه معرفی</span></button></li>
+        <li><button class="task" data-speak="part2" data-skill="speak"><b>بخش ۲</b><span class="muted">کارت مستر با تایمر</span></button></li>
+        <li><button class="task" data-speak="part3" data-skill="speak"><b>بخش ۳</b><span class="muted">سؤال‌های بحثی</span></button></li>
+      </ul>
+      <ul class="path" id="speaking-items" hidden></ul>
+      <div id="speaking-attempts-box">
+        <h2>یادداشت‌های تمرین</h2>
+        <ul class="path" id="speaking-attempts"></ul>
+        <p class="muted" id="speaking-empty">هنوز یادداشتی ذخیره نشده است.</p>
+      </div>
+    </div>
+    <div id="speaking-drill" hidden>
+      <h2 id="speaking-title"></h2>
+      <div id="speaking-questions"></div>
+      <div id="speaking-timerbox" hidden>
+        <p class="empty-title" id="speaking-timer-label"></p>
+        <p id="speaking-timer">۰:۰۰</p>
+        <div class="actions">
+          <button class="go" id="speaking-timer-start" type="button">شروع</button>
+          <button class="go" id="speaking-timer-stop" type="button">پایان</button>
+        </div>
+      </div>
+      <div id="recording-box" hidden>
+        <h2>ضبط صدا</h2>
+        <p class="muted" id="recording-note"></p>
+        <div class="actions">
+          <button class="go" id="record-start" type="button">شروع ضبط</button>
+          <button class="go" id="record-stop" type="button" disabled>پایان ضبط</button>
+          <button class="go" id="record-play" type="button" disabled>پخش</button>
+        </div>
+        <audio id="record-audio" controls hidden></audio>
+      </div>
+      <h2>یادداشت تمرین</h2>
+      <p class="muted">اگر ضبط در مرورگر شما کار نمی‌کند، نکته‌های خود را همین‌جا بنویسید.</p>
+      <textarea id="speaking-notes" rows="5" dir="ltr" spellcheck="false"
+                placeholder="واژه‌ها و جمله‌هایی که استفاده کردید…"></textarea>
+      <div class="actions">
+        <button class="go" id="speaking-save" type="button">ذخیره یادداشت</button>
+        <button class="go" id="speaking-back" type="button">بازگشت</button>
+      </div>
+      <p class="muted" id="speaking-saved-note" hidden>ذخیره شد.</p>
+    </div>
+  </section>
+
   <section id="screen-skills" class="screen" hidden>
     <h2>مهارت‌ها</h2>
     <ul class="skill-list">
       <li><button class="task" data-nav="#/grammar" data-skill="grammar"><b>گرامر</b><span class="muted">۳۰ موضوع با آزمون</span></button></li>
       <li><button class="task" data-nav="#/dictation" data-skill="listen"><b>شنیدن و دیکته</b><span class="muted">اعداد، تاریخ، املا، جمله</span></button></li>
+      <li><button class="task" data-nav="#/writing" data-skill="write"><b>نوشتن</b><span class="muted">Task 1 و Task 2 با تایمر</span></button></li>
+      <li><button class="task" data-nav="#/speaking" data-skill="speak"><b>صحبت کردن</b><span class="muted">بخش ۱ تا ۳ با ضبط اختیاری</span></button></li>
       <li><button class="task" data-soon="صحبت کردن" data-skill="speak"><b>صحبت کردن</b><span class="muted">فاز ۴</span></button></li>
       <li><button class="task" data-soon="نوشتن" data-skill="write"><b>نوشتن</b><span class="muted">فاز ۴</span></button></li>
       <li><button class="task" data-soon="خواندن" data-skill="read"><b>خواندن</b><span class="muted">فاز ۵</span></button></li>
