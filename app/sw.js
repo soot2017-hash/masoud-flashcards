@@ -8,6 +8,8 @@ const PRECACHE = [
   "./sources.html",
   "./data/sources.json",
   "./data/grammar-1.json",
+  "./data/writing-1.json",
+  "./data/speaking-1.json",
   "./build-info.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

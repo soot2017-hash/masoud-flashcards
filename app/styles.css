@@ -339,3 +339,38 @@ nav button[aria-current] {
 .diff-bad { color: var(--danger); text-decoration: underline; }
 .diff-miss { color: var(--danger); opacity: 0.75; }
 #dictation-drill .go { margin-inline-end: 0.5rem; }
+
+#mode-academic, #mode-general { cursor: pointer; }
+.chip-on { background: var(--brand); color: var(--on); border-color: var(--brand); }
+#writing-text, #speaking-notes {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  direction: ltr;
+  resize: vertical;
+}
+#writing-prompt { direction: ltr; text-align: left; font-size: 0.9rem; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+.check-item input { min-width: 20px; min-height: 20px; margin-top: 0.45rem; }
+#writing-timer { margin-top: 0.5rem; }
+#speaking-timerbox {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+  margin: 0.75rem 0;
+}
+#speaking-timer { font-size: 2rem; font-weight: 700; margin: 0.25rem 0; }
+#speaking-questions .guide { margin: 0.5rem 0; }
+#record-audio { width: 100%; margin-top: 0.5rem; }
+.path li .chip { margin-top: 0.4rem; }
