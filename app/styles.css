@@ -290,3 +290,52 @@ nav button[aria-current] {
 }
 .source-card a { color: var(--brand); direction: ltr; unicode-bidi: embed; }
 .source-card .licence { font-size: 0.85rem; color: var(--muted); }
+
+.review-task { --c: var(--grammar); }
+#grammar-quiz .rule {
+  direction: ltr;
+  text-align: left;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+#quiz-examples .sense-ex { margin: 0.15rem 0; }
+#quiz-progress { margin: 0.75rem 0 0.25rem; }
+#quiz-question { direction: ltr; text-align: left; font-weight: 700; margin: 0.5rem 0; }
+.option {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  direction: ltr;
+  text-align: left;
+  font: inherit;
+  min-height: 44px;
+}
+.option:disabled { cursor: default; }
+.option.correct { border-color: var(--vocab); box-shadow: inset 0 0 0 2px var(--vocab); }
+.option.wrong { border-color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); }
+#quiz-feedback { margin-top: 0.5rem; }
+#quiz-result .go { margin-inline-end: 0.5rem; }
+#dictation-drill input[type="text"] {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  min-height: 44px;
+}
+#dictation-rate { vertical-align: middle; min-width: 8rem; min-height: 44px; }
+#dictation-diff { direction: ltr; text-align: left; margin-top: 0.75rem; }
+.diff-ok { color: var(--vocab); }
+.diff-bad { color: var(--danger); text-decoration: underline; }
+.diff-miss { color: var(--danger); opacity: 0.75; }
+#dictation-drill .go { margin-inline-end: 0.5rem; }

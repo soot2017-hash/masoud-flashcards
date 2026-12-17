@@ -94,11 +94,69 @@
     </div>
   </section>
 
+  <section id="screen-grammar" class="screen" hidden>
+    <div id="grammar-home">
+      <p class="muted" id="grammar-intro">یک موضوع را انتخاب کنید. هر موضوع ۸ سؤال دارد؛ اشتباه‌ها در «مرور اشتباه‌ها» جمع می‌شوند.</p>
+      <ul class="path" id="grammar-topics"></ul>
+      <div id="grammar-review-box">
+        <button class="task review-task" id="grammar-review-btn" type="button">
+          <b>مرور اشتباه‌ها</b>
+          <span class="muted" id="grammar-review-count">هنوز اشتباهی ثبت نشده</span>
+        </button>
+      </div>
+    </div>
+    <div id="grammar-quiz" hidden>
+      <h2 id="quiz-title"></h2>
+      <p class="rule" id="quiz-rule" dir="ltr"></p>
+      <div id="quiz-examples" dir="ltr"></div>
+      <p class="muted" id="quiz-progress"></p>
+      <p id="quiz-question" dir="ltr"></p>
+      <div id="quiz-options"></div>
+      <p id="quiz-feedback" class="muted"></p>
+      <div id="quiz-result" hidden>
+        <p class="empty-title" id="quiz-score"></p>
+        <p class="muted" id="quiz-score-note"></p>
+        <button class="go" id="quiz-again" type="button">دوباره</button>
+        <button class="go" id="quiz-back" type="button">فهرست موضوع‌ها</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-dictation" class="screen" hidden>
+    <div id="dictation-home">
+      <p class="muted">یک تمرین را انتخاب کنید. جمله خوانده می‌شود و شما آن را تایپ می‌کنید.</p>
+      <ul class="skill-list">
+        <li><button class="task" data-drill="numbers" data-skill="listen"><b>اعداد</b><span class="muted">از صفر تا نه هزار و نهصد و نود و نه</span></button></li>
+        <li><button class="task" data-drill="dates" data-skill="listen"><b>تاریخ‌ها</b><span class="muted">روز، ماه و سال</span></button></li>
+        <li><button class="task" data-drill="names" data-skill="listen"><b>املای نام</b><span class="muted">حرف‌به‌حرف</span></button></li>
+        <li><button class="task" data-drill="sentences" data-skill="listen"><b>جمله‌های کوتاه</b><span class="muted">گوش دادن و نوشتن</span></button></li>
+      </ul>
+    </div>
+    <div id="dictation-drill" hidden>
+      <div class="actions">
+        <button class="go" id="dictation-play" type="button">پخش</button>
+        <button class="go" id="dictation-repeat" type="button">دوباره</button>
+      </div>
+      <p class="muted">
+        <label for="dictation-rate">سرعت پخش</label>
+        <input type="range" id="dictation-rate" min="0.5" max="1.2" step="0.1" value="0.9">
+      </p>
+      <p class="muted" id="dictation-hint"></p>
+      <input id="dictation-input" type="text" autocomplete="off" autocapitalize="none"
+             spellcheck="false" placeholder="آنچه شنیدید را تایپ کنید" dir="ltr">
+      <div class="actions">
+        <button class="go" id="dictation-check" type="button">بررسی</button>
+        <button class="go" id="dictation-next" type="button">بعدی</button>
+      </div>
+      <p id="dictation-diff" dir="ltr"></p>
+    </div>
+  </section>
+
   <section id="screen-skills" class="screen" hidden>
     <h2>مهارت‌ها</h2>
     <ul class="skill-list">
-      <li><button class="task" data-soon="گرامر" data-skill="grammar"><b>گرامر</b><span class="muted">فاز ۳</span></button></li>
-      <li><button class="task" data-soon="دیکته" data-skill="listen"><b>شنیدن و دیکته</b><span class="muted">فاز ۳</span></button></li>
+      <li><button class="task" data-nav="#/grammar" data-skill="grammar"><b>گرامر</b><span class="muted">۳۰ موضوع با آزمون</span></button></li>
+      <li><button class="task" data-nav="#/dictation" data-skill="listen"><b>شنیدن و دیکته</b><span class="muted">اعداد، تاریخ، املا، جمله</span></button></li>
       <li><button class="task" data-soon="صحبت کردن" data-skill="speak"><b>صحبت کردن</b><span class="muted">فاز ۴</span></button></li>
       <li><button class="task" data-soon="نوشتن" data-skill="write"><b>نوشتن</b><span class="muted">فاز ۴</span></button></li>
       <li><button class="task" data-soon="خواندن" data-skill="read"><b>خواندن</b><span class="muted">فاز ۵</span></button></li>
