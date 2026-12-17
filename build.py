@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 APP_DIR = ROOT / "app"
 DATA_DIR = ROOT / "data"
+APK_PATH = ROOT / "apk" / "app-debug.apk"
 DEFAULT_OUT = ROOT / "site"
 
 REQUIRED_APP_FILES = ["index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest"]
@@ -117,6 +118,11 @@ def build(out_dir=DEFAULT_OUT):
         json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
+    apk_included = False
+    if APK_PATH.is_file():
+        shutil.copyfile(APK_PATH, out_dir / "app-debug.apk")
+        apk_included = True
+
     (out_dir / "icons").mkdir(parents=True, exist_ok=True)
     (out_dir / "icons" / "icon-192.png").write_bytes(make_icon(192))
     (out_dir / "icons" / "icon-512.png").write_bytes(make_icon(512))
@@ -147,7 +153,12 @@ def build(out_dir=DEFAULT_OUT):
     if missing_precache:
         raise FileNotFoundError(f"service worker precaches missing files: {missing_precache}")
 
-    return {"out_dir": str(out_dir), "build_id": build_id, "files": sum(1 for p in out_dir.rglob("*") if p.is_file())}
+    return {
+        "out_dir": str(out_dir),
+        "build_id": build_id,
+        "files": sum(1 for p in out_dir.rglob("*") if p.is_file()),
+        "apk_included": apk_included,
+    }
 
 
 def main(argv=None):
